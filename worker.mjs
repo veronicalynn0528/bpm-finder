@@ -162,13 +162,15 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    const response = await env.ASSETS.fetch(request);
-    // The site's own API: contact form, sign-in, entitlements, playlists,
-    // payments (owner-accounts.md). Answered by the Worker itself, before
-    // the assets layer sees the request.
+    // The site's own API: contact form, events, sign-in, entitlements,
+    // playlists, payments (owner-accounts.md). Answered by the Worker itself,
+    // before the assets layer sees the request: the assets worker consumes a
+    // POST body even when it answers with a page, so a handler reached after
+    // it would read request.json() from an already-used stream.
     if (new URL(request.url).pathname.startsWith("/api/")) {
       return handleApi(request, env);
     }
+    const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);

@@ -1,7 +1,7 @@
 {
   "title": "BPM Finder — Find the BPM and Key of Any Song in Your Browser",
   "description": "Free BPM finder that reads any audio file right in your browser. Get the BPM, musical key and Camelot value in seconds — the file never leaves your device.",
-  "h1": "Find the BPM and key of any song",
+  "h1": "BPM Finder — find the BPM and key of any song",
   "heroText": "Drop in a song and BPM Finder reads its tempo and key instantly, right in your browser. The file is analysed on your device and never uploaded, and the tool is free: one file at a time gives you the BPM, the key and its Camelot value, with no sign-up and no ads.",
   "ctas": [
     {

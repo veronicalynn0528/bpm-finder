@@ -10,24 +10,39 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  skipToTool: "Skip to the tool",
+  dropStrong: "Drop a song, a loop or a beat",
+  dropHint: "MP3, WAV, M4A or FLAC — analysed on your device, never uploaded. Or choose a file.",
+  dropAria: "Choose an audio file to analyse",
+  dropChosen: "Chosen:",
+  tapBtn: "Tap along with the beat",
+  tapHint: "Tap 4 or more times — average {bpm} BPM",
+  labelBpm: "BPM",
+  labelKey: "KEY",
+  labelCamelot: "CAMELOT",
+  stageDecode: "Decoding your file…",
+  stageBeat: "Finding the beat…",
+  stageKey: "Reading the key…",
+  stageDone: "Analysis complete",
+  errDecode: "This file could not be decoded as audio. Try an MP3, WAV, M4A, FLAC or OGG file.",
+  gridAlt: "Beat grid: amber ticks mark each detected beat on the waveform",
+  playClick: "Play click track",
+  pauseClick: "Pause",
+  subHalfDouble: "Half {half} · Double {double}",
+  subModeMajor: "Major",
+  subModeMinor: "Minor",
+  subMixes: "Mixes with {n1} · {n2} · {n3}",
+  noValue: "—",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
 /** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
+ * for that market, not translated word for word. */
 const translations: Record<string, Partial<UiStrings>> = {
 };
 
@@ -38,7 +53,7 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+/** Fill "{name}" slots: formatMessage(t.tapHint, { bpm: 120 }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }
@@ -48,7 +63,7 @@ export function formatNumber(value: number, language: string, options?: Intl.Num
   return new Intl.NumberFormat(language || "en", options).format(value);
 }
 
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
+/** A price in its own currency, as this language writes it. */
 export function formatPrice(amount: number, currency: string, language: string): string {
   return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }

@@ -75,8 +75,11 @@ async function rateCheck(env, userId, bucket, max, windowSeconds) {
     .first();
   if ((row?.n ?? 0) >= max) return false;
   await env.DB
-    .prepare("INSERT INTO shipsite_rate_counts (user_id, bucket, window_start, count) VALUES (?1, ?2, ?3, 1)")
-    .bind(userId, bucket, new Date().toISOString().slice(0, 19).replace("T", " "), 1)
+    .prepare(
+      "INSERT INTO shipsite_rate_counts (user_id, bucket, window_start, count) VALUES (?1, ?2, ?3, 1) " +
+        "ON CONFLICT (user_id, bucket, window_start) DO UPDATE SET count = count + 1"
+    )
+    .bind(userId, bucket, new Date().toISOString().slice(0, 19).replace("T", " "))
     .run();
   return true;
 }
@@ -435,7 +438,7 @@ export async function handleApi(request, env) {
     if (!wantsJson(request)) return Response.redirect(new URL("/", url).toString(), 302);
     return json({ error: "not_found" }, 404);
   } catch (err) {
-    console.error("api_error", pathname, err && err.message);
+    console.error("api_error", pathname, err && err.message, err && err.stack);
     return json({ error: "internal_error" }, 500);
   }
 }

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 /**
  * BPM & key detector. The whole analysis runs in the visitor's browser:
@@ -313,15 +314,18 @@ export default function BpmKeyDetector({ strings: t }: { strings: UiStrings }) {
       setError("");
       setResult(null);
       setStage(0);
+      track("task_start");
       analyseFile(file, setStage)
         .then((a) => {
           setResult(a);
           setStatus("result");
           setStage(3);
+          track("task_complete", { bpm: a.bpm, key: a.keyName, camelot: a.camelot });
         })
         .catch(() => {
           setStatus("error");
           setError(t.errDecode);
+          track("task_error");
         });
     },
     [t.errDecode]

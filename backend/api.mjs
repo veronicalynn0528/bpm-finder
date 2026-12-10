@@ -355,6 +355,52 @@ async function handlePlaylist(pathname, request, env, method) {
   return json({ error: "not_found" }, 404);
 }
 
+// --- Events: the site's measurement record (owner-accounts.md "Events").
+// The site launches free-first and measures in aggregate mode, so it reports
+// page_view, task_start, task_complete, task_error and export and never the
+// selling events (purchase, refund, checkout_started, checkout_completed).
+
+const EVENT_NAMES = new Set(["page_view", "task_start", "task_complete", "task_error", "export"]);
+const EVENT_REFUSED = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+
+async function handleEvent(request, env) {
+  let payload;
+  try {
+    payload = await request.json();
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+  const name = String(payload?.name ?? "");
+  if (EVENT_REFUSED.has(name)) return json({ error: "event_not_reported_here" }, 400);
+  if (!EVENT_NAMES.has(name)) return json({ error: "unknown_event" }, 400);
+  const path = String(payload?.path ?? "/").slice(0, 300);
+  let propsJson = null;
+  if (payload?.props != null) {
+    try {
+      propsJson = JSON.stringify(payload.props).slice(0, 2000);
+    } catch {
+      propsJson = null;
+    }
+  }
+  if (env.DB) {
+    if (!(await rateCheck(env, "visitor", "event", 600, 3600))) return json({ error: "rate_limited" }, 429);
+    const id = "evt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+    await env.DB
+      .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?1, ?2, ?3, ?4, ?5)")
+      .bind(id, name, path, propsJson, new Date().toISOString())
+      .run();
+    // Prune rows past 90 days now and then, instead of a scheduled job.
+    if (Math.random() < 0.02) {
+      await env.DB
+        .prepare("DELETE FROM shipsite_events WHERE occurred_at < ?1")
+        .bind(new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString())
+        .run();
+    }
+    return json({ ok: true, id }, 202);
+  }
+  return json({ ok: true, stored: false }, 202);
+}
+
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const pathname = url.pathname.replace(/\/+$/, "") || "/";
@@ -362,6 +408,7 @@ export async function handleApi(request, env) {
   try {
     const known =
       pathname === "/api/_site/contact" ||
+      pathname === "/api/_site/events" ||
       pathname.startsWith("/api/auth/") ||
       pathname.startsWith("/api/pay/") ||
       pathname === "/api/me/entitlements" ||
@@ -373,6 +420,7 @@ export async function handleApi(request, env) {
     // no Accept: text/html and reach the handlers below as before.
     if (known && !wantsJson(request)) return Response.redirect(new URL("/", url).toString(), 302);
     if (pathname === "/api/_site/contact" && method === "POST") return await handleContact(request, env);
+    if (pathname === "/api/_site/events" && method === "POST") return await handleEvent(request, env);
     if (pathname.startsWith("/api/auth/")) return await handleAuth(pathname, request, env, url);
     if (pathname.startsWith("/api/pay/")) return await handlePay(pathname, request, env, url);
     if (

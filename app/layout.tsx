@@ -5,7 +5,7 @@
 // the site's recipe sheet.
 import "./globals.css";
 
-import SiteEvents from "@/components/SiteEvents";
+import { SiteEvents } from "@/components/SiteEvents";
 
 export const metadata = {
   title: "Shipsite Generated Site",

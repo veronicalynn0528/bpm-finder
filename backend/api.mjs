@@ -386,7 +386,7 @@ async function handleEvent(request, env) {
     if (!(await rateCheck(env, "visitor", "event", 600, 3600))) return json({ error: "rate_limited" }, 429);
     const id = "evt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
     await env.DB
-      .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?1, ?2, ?3, ?4, ?5)")
+      .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
       .bind(id, name, path, propsJson, new Date().toISOString())
       .run();
     // Prune rows past 90 days now and then, instead of a scheduled job.

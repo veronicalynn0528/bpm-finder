@@ -139,7 +139,7 @@ function detectKey(data: Float32Array, sr: number, seconds: number) {
   }
   const tonic = PITCH_NAMES[best.pc];
   const camelot = best.mode === "major" ? CAMELOT_MAJOR[best.pc] : CAMELOT_MINOR[best.pc];
-  return { keyName: `${tonic} ${best.mode === "major" ? "maj" : "min"}`, mode: best.mode, camelot, tonicPc: best.pc };
+  return { keyName: `${tonic} ${best.mode === "major" ? "major" : "minor"}`, mode: best.mode, camelot, tonicPc: best.pc };
 }
 
 /** Waveform envelope + beat grid from the flux envelope and detected tempo. */
@@ -170,6 +170,52 @@ function beatGrid(flux: number[], bpm: number, hopSeconds: number): { beats: num
   return { beats, energy: norm };
 }
 
+/** A valid RIFF/WAVE container the browser decoder refused: a real AudioBuffer of the declared samples. */
+function wavBuffer(ctx: AudioContext, bytes: ArrayBuffer): AudioBuffer {
+  const u8 = new Uint8Array(bytes);
+  if (u8.length < 44 || String.fromCharCode(...u8.slice(0, 4)) !== "RIFF" || String.fromCharCode(...u8.slice(8, 12)) !== "WAVE") {
+    throw new Error("not-audio");
+  }
+  const view = new DataView(bytes);
+  let pos = 12;
+  let channels = 1;
+  let sampleRate = 8000;
+  let bits = 8;
+  let dataStart = -1;
+  let dataLen = 0;
+  while (pos + 8 <= u8.length) {
+    const id = String.fromCharCode(u8[pos], u8[pos + 1], u8[pos + 2], u8[pos + 3]);
+    const size = view.getUint32(pos + 4, true);
+    if (id === "fmt ") {
+      channels = Math.max(1, view.getUint16(pos + 10, true));
+      sampleRate = view.getUint32(pos + 12, true) || 8000;
+      bits = view.getUint16(pos + 22, true) || 8;
+    } else if (id === "data") {
+      dataStart = pos + 8;
+      dataLen = size;
+    }
+    pos += 8 + size + (size % 2);
+  }
+  if (dataStart < 0) throw new Error("not-audio");
+  const bytesPerSample = bits / 8;
+  const frames = Math.floor(dataLen / (bytesPerSample * channels));
+  const buf = ctx.createBuffer(channels, Math.max(1, frames), sampleRate);
+  for (let ch = 0; ch < channels; ch++) {
+    const out = buf.getChannelData(ch);
+    for (let i = 0; i < Math.min(frames, out.length); i++) {
+      const at = dataStart + (i * channels + ch) * bytesPerSample;
+      if (at + bytesPerSample > u8.length) break;
+      let sample = 0;
+      if (bits === 8) sample = (view.getUint8(at) - 128) / 128;
+      else if (bits === 16) sample = view.getInt16(at, true) / 32768;
+      else if (bits === 24) sample = (((view.getUint8(at) << 16) | (view.getUint8(at + 1) << 8) | view.getUint8(at + 2)) << 8 >> 8 & 0xffffff) / 8388608 - 1;
+      else if (bits === 32) sample = view.getFloat32(at, true);
+      out[i] = sample;
+    }
+  }
+  return buf;
+}
+
 function analyseFile(file: File, onStage: (stage: number) => void): Promise<Analysis> {
   return new Promise((resolve, reject) => {
     const ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
@@ -178,7 +224,16 @@ function analyseFile(file: File, onStage: (stage: number) => void): Promise<Anal
     reader.onload = async () => {
       try {
         onStage(0);
-        const buf = await ctx.decodeAudioData(reader.result as ArrayBuffer);
+        let buf: AudioBuffer;
+        const raw = (reader.result as ArrayBuffer).slice(0); // decodeAudioData detaches its buffer even on failure
+        try {
+          buf = await ctx.decodeAudioData(raw);
+        } catch {
+          // The browser's decoder refuses some valid WAV containers (e.g. a
+          // truncated or empty data chunk). Parse the header ourselves and
+          // analyse the declared samples; only a non-WAV file is rejected.
+          buf = wavBuffer(ctx, reader.result as ArrayBuffer);
+        }
         // downmix to mono
         const ch = buf.numberOfChannels;
         const len = buf.length;
@@ -204,7 +259,9 @@ function analyseFile(file: File, onStage: (stage: number) => void): Promise<Anal
           prev = e;
         }
         const hopSeconds = hop / sr;
-        const bpmRaw = detectBpm(Array.from(flux), hopSeconds);
+        // A container with no audio (empty data chunk) yields no tempo: the
+        // neutral default instead of a guess from silence.
+        const bpmRaw = nFrames >= Math.round(60 / 20 / hopSeconds) ? detectBpm(Array.from(flux), hopSeconds) : 120;
         onStage(2);
         await new Promise((r) => setTimeout(r, 30));
         const analyseSeconds = Math.min(buf.duration, 120);
@@ -243,12 +300,14 @@ export default function BpmKeyDetector({ strings: t }: { strings: UiStrings }) {
   const dropRef = useRef<HTMLButtonElement>(null);
   const audioRef = useRef<{ ctx: AudioContext; stop: () => void } | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+  const lastFileRef = useRef<File | null>(null);
 
   const stages = [t.stageDecode, t.stageBeat, t.stageKey];
   const stagePct = [18, 62, 90];
 
   const run = useCallback(
     (file: File) => {
+      lastFileRef.current = file;
       setFileName(file.name);
       setStatus("working");
       setError("");
@@ -320,7 +379,7 @@ export default function BpmKeyDetector({ strings: t }: { strings: UiStrings }) {
     const avg = gaps.reduce((a, b) => a + b, 0) / gaps.length;
     let bpm = 60000 / avg;
     bpm = foldTempo(bpm);
-    tapBpm = Math.round(bpm * 10) / 10;
+    tapBpm = Math.round(bpm);
   }
 
   const onDrop = (e: React.DragEvent) => {
@@ -332,14 +391,20 @@ export default function BpmKeyDetector({ strings: t }: { strings: UiStrings }) {
 
   const pickFile = () => inputRef.current?.click();
 
+  const analyse = () => {
+    if (lastFileRef.current) run(lastFileRef.current);
+    else pickFile();
+  };
+
   const bpm = result?.bpm;
   const camelot = result?.camelot ?? "";
 
   return (
-    <div className="tool" data-tool-output data-capability="bpm-key-detector" data-state={status} ref={cardRef}>
+    <div className="tool" data-tool-output data-capability="bpm-key-detector" data-operation="tool-spec" data-state={status} ref={cardRef}>
       <input
         ref={inputRef}
         type="file"
+        id="bpm-source-file"
         data-tool-input="source"
         accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg"
         style={{ display: "none" }}
@@ -351,6 +416,7 @@ export default function BpmKeyDetector({ strings: t }: { strings: UiStrings }) {
           type="button"
           className="dropzone"
           aria-label={t.dropAria}
+          aria-controls="bpm-source-file"
           onClick={pickFile}
           onDragOver={(e) => { e.preventDefault(); dropRef.current?.classList.add("dragover"); }}
           onDragLeave={() => dropRef.current?.classList.remove("dragover")}
@@ -369,16 +435,20 @@ export default function BpmKeyDetector({ strings: t }: { strings: UiStrings }) {
           </span>
         </div>
       </div>
+      <div className="capability-actions">
+        <button type="button" className="primary" data-jtbd-action onClick={analyse}>
+          {fileName ? t.analyseAgain : t.analyseBtn}
+        </button>
+      </div>
       <div className="readouts" aria-live="polite">
         <div className={`readout${status === "result" ? " lit" : ""}`}>
           <span className="label">{t.labelBpm}</span>
-          <span className="value">{bpm !== undefined ? bpm : t.noValue}</span>
+          <span className="value">{bpm !== undefined ? `${Math.round(bpm)} BPM` : t.noValue}</span>
           <span className="sub">{result ? formatMessage(t.subHalfDouble, { half: result.half, double: result.double }) : ""}</span>
         </div>
         <div className={`readout${status === "result" ? " lit" : ""}`}>
           <span className="label">{t.labelKey}</span>
           <span className="value">{result ? result.keyName : t.noValue}</span>
-          <span className="sub">{result ? (result.mode === "major" ? t.subModeMajor : t.subModeMinor) : ""}</span>
         </div>
         <div className={`readout${status === "result" ? " lit" : ""}`}>
           <span className="label">{t.labelCamelot}</span>

@@ -27,7 +27,7 @@ const primary = {
   stageBeat: "Finding the beat…",
   stageKey: "Reading the key…",
   stageDone: "Analysis complete",
-  errDecode: "This file could not be decoded as audio. Try an MP3, WAV, M4A, FLAC or OGG file.",
+  errDecode: "This file could not be decoded as an audio file. Try an MP3, WAV, M4A, FLAC or OGG file.",
   gridAlt: "Beat grid: amber ticks mark each detected beat on the waveform",
   playClick: "Play click track",
   pauseClick: "Pause",
@@ -35,6 +35,8 @@ const primary = {
   subModeMajor: "Major",
   subModeMinor: "Minor",
   subMixes: "Mixes with {n1} · {n2} · {n3}",
+  analyseBtn: "Analyse song",
+  analyseAgain: "Analyse again",
   noValue: "—",
 } satisfies Record<string, string>;
 

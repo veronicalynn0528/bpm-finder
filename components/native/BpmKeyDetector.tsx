@@ -107,18 +107,29 @@ function detectKey(data: Float32Array, sr: number, seconds: number) {
   const hop = 16384;
   const maxSamples = Math.min(data.length, Math.round(seconds * sr));
   const frames = Math.max(1, Math.floor((maxSamples - frameLen) / hop) + 1);
-  const chroma = new Float64Array(12);
+  // per-frame chroma; the per-pitch-class median across frames is taken at
+  // the end, so drum hits and broadband transients cannot dominate the mix
+  const perFrame: Float64Array[] = [];
   const octaves = [2, 3, 4, 5].map((o) => 440 * Math.pow(2, o - 4)); // A of each octave
+  const octaveWeight = [0.5, 1, 1, 1]; // down-weight the bass octave: kick energy lands there
   for (let f = 0; f < frames; f++) {
     const start = f * hop;
+    const frame = new Float64Array(12);
     for (let pc = 0; pc < 12; pc++) {
-      for (const a of octaves) {
+      for (let oi = 0; oi < octaves.length; oi++) {
         // A is pitch class 9: frequency of this pitch class in this octave
         const semis = pc - 9;
-        const freq = a * Math.pow(2, semis / 12);
-        chroma[pc] += goertzel(data, start, frameLen, freq, sr);
+        const freq = octaves[oi] * Math.pow(2, semis / 12);
+        frame[pc] += octaveWeight[oi] * goertzel(data, start, frameLen, freq, sr);
       }
     }
+    perFrame.push(frame);
+  }
+  const chroma = new Float64Array(12);
+  for (let pc = 0; pc < 12; pc++) {
+    const vals = perFrame.map((fr) => fr[pc]).sort((a, b) => a - b);
+    const mid = vals.length >> 1;
+    chroma[pc] = vals.length % 2 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2;
   }
   // normalise and correlate against both profiles for every rotation
   const maxC = Math.max(...Array.from(chroma)) || 1;

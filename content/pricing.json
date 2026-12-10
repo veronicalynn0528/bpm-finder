@@ -1,0 +1,203 @@
+{
+  "title": "Pricing — Free BPM Detection and the Pro Playlist Plan",
+  "description": "BPM Finder is free for one file at a time. Pro at $4.99 a month analyses playlists of up to 200 files with CSV export. Yearly billing available at $49.",
+  "h1": "BPM Finder pricing",
+  "heroText": "Every detection on this site starts free: one file at a time, full BPM, key and Camelot result, no sign-up. Pro exists for the people with a playlist to get through — batch analysis, CSV export and saved results, for less than the price of one coffee a month.",
+  "ctas": [
+    {
+      "label": "Start with a free detection",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Subscribe to Pro",
+      "href": "/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Subscribe to Pro yearly",
+      "href": "/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose a plan",
+      "body": "Three plans, one job: reading tempo and key. The free plan covers the song in front of you; the Pro plans cover the whole folder.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0 — for the one song in front of you."
+        },
+        {
+          "title": "Pro",
+          "body": "$4.99 a month — for DJs and editors with a playlist to prepare. Recommended."
+        },
+        {
+          "title": "Pro",
+          "body": "$4.08 a month, billed $49 yearly — save 18% against monthly."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What the plans actually change",
+      "body": "The detection itself never changes between plans. Only the amount of work you can hand it at once does.",
+      "table": {
+        "caption": "Free vs Pro",
+        "columns": [
+          "What you can do",
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Files per batch",
+              "1",
+              "200"
+            ],
+            "status": "working",
+            "recordKey": "cmp-batch",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "CSV export of results",
+              "No",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "cmp-csv",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "Saved playlists",
+              "0",
+              "50"
+            ],
+            "status": "working",
+            "recordKey": "cmp-playlists",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "BPM, key and Camelot per file",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "cmp-detect",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "File upload required",
+              "No",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "cmp-local",
+            "observedAt": "2026-12-10"
+          }
+        ],
+        "lastCheckedAt": "2026-12-10"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "What you need to know before subscribing."
+    },
+    {
+      "id": "cta",
+      "title": "Ready when your playlist is",
+      "body": "Try the free detection first — Pro unlocks batch analysis and CSV export the moment you need them."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What am I paying for in Pro?",
+      "answer": "Scale, not better results. The free tier already gives the full BPM, key and Camelot reading for one file. Pro raises the batch to 200 files in one run, adds CSV export so the table drops straight into your DJ software, and keeps up to 50 saved playlists. The analysis still runs in your browser."
+    },
+    {
+      "question": "Can I cancel my subscription?",
+      "answer": "Yes, anytime, from your account in two steps. Your Pro features stay available until the end of the period you have paid for; your saved playlists remain yours. There is no cancellation fee."
+    },
+    {
+      "question": "How does renewal work?",
+      "answer": "Pro renews automatically each month at $4.99 (or each year at $49 on the yearly plan) through our payment provider. The checkout states the renewal terms before you pay, and a failed renewal is retried a few times before the plan lapses."
+    },
+    {
+      "question": "What is the refund policy?",
+      "answer": "If Pro does not do what you needed, write us through the form on the contact page shortly after the charge. The eligibility, process and timing of refunds are set out in full on the refund policy page, and the payment provider states any tax at checkout."
+    },
+    {
+      "question": "Does the free tier ever expire or add a watermark?",
+      "answer": "No. Free detections are complete and unmarked, today and after you subscribe. The only limits on free use are one file per batch and no CSV export."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "BPM Finder pricing",
+        "description": "Free BPM detection for one file at a time; the Pro plan adds batch analysis of 200 files, CSV export and 50 saved playlists at $4.99 a month."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What am I paying for in Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Scale: batches of up to 200 files, CSV export, and 50 saved playlists. The detection results themselves are identical to the free tier."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel my subscription?",
+            "answer": {
+              "@type": "Answer",
+              "text": "Yes, anytime. Pro features stay available until the end of the paid period and saved playlists remain yours. No cancellation fee."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does renewal work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pro renews automatically each month at $4.99, or yearly at $49, through our payment provider. Renewal terms are stated at checkout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the refund policy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If Pro does not do what you needed, contact us through the contact page form shortly after a charge; full terms are on the refund policy page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the free tier expire or add a watermark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Free detections are complete and unmarked. The only free limits are one file per batch and no CSV export."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Refunds and cancellations — BPM Finder",
+  "description": "How to cancel the Pro subscription of BPM Finder and how to ask for a refund of a charge you did not want.",
+  "h1": "Refunds and cancellations",
+  "heroText": "You can cancel Pro at any time, and a charge you did not want is refunded through the contact form below.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancel",
+      "title": "Cancelling",
+      "body": "Cancelling stops the next renewal. Your Pro limits (200 files per batch, CSV export, 50 saved playlists) stay with you to the end of the period you have already paid for. Monthly Pro renews at $4.99 a month and yearly Pro at $49 a year unless you cancel first."
+    },
+    {
+      "id": "asking-refund",
+      "title": "Asking for a refund",
+      "body": "Send a message through the [contact form](/contact/) with the receipt email and the date of the charge, and say what went wrong: a double charge, a renewal after you thought you had cancelled, or a charge you made by mistake. Refunds are decided case by case and are paid back to the original card through Stripe."
+    },
+    {
+      "id": "before-refund",
+      "title": "Before you ask",
+      "body": "If the charge was a surprise, check whether a yearly plan renewed or a monthly plan rolled over after you cancelled near the renewal date. The [terms](/terms/) state how the subscription renews."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refunds and cancellations"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "available": [
+    "/images/entities/range-hiphop.svg",
+    "/images/entities/range-house.svg",
+    "/images/entities/range-techno.svg",
+    "/images/entities/range-dnb.svg",
+    "/images/entities/cmp-batch.svg",
+    "/images/entities/cmp-csv.svg",
+    "/images/entities/cmp-playlists.svg",
+    "/images/entities/cmp-detect.svg",
+    "/images/entities/cmp-local.svg"
+  ],
+  "missing": []
+}

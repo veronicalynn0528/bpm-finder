@@ -1,0 +1,39 @@
+{
+  "title": "Privacy Policy — BPM Finder",
+  "description": "How BPM Finder handles your audio files, your messages and your data: analysis runs in your own browser, and files are never uploaded.",
+  "h1": "Privacy policy",
+  "heroText": "This page states what BPM Finder does with your files and your messages. The short version: your audio never leaves your device when you use the tool.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "audio-files",
+      "title": "Your audio files",
+      "body": "When you drop a file into the bpm finder on the home page, the file is decoded and analysed locally in your browser. Tempo detection and key detection run on your own device; no upload happens, so there is no server copy of your song to keep or leak."
+    },
+    {
+      "id": "messages",
+      "title": "Contact messages",
+      "body": "The contact form keeps the text you send and the reply address you give, so the site can answer you. Messages are kept only as long as the conversation needs. To have yours removed, send the request through the same form."
+    },
+    {
+      "id": "tracking",
+      "title": "Tracking and cookies",
+      "body": "This site runs no advertising trackers. What sits in your browser and why is listed on the [cookies page](/cookies/)."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Pro subscriptions are billed by Stripe. The site sees your email and the plan state; Stripe holds your card details, and they are never sent to this site."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If the handling of data changes, this page is updated and the change is stated here. The policy was last updated in December 2026."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy policy"
+  }
+}

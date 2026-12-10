@@ -1,0 +1,16 @@
+{
+  "name": "BPM Finder",
+  "short_name": "BPM Finder",
+  "description": "Drop in a song and get its BPM, key and Camelot value instantly. Detection runs in your browser — your file never uploads. Free.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0b1f23",
+  "theme_color": "#0b1f23",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

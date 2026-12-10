@@ -1,0 +1,39 @@
+{
+  "title": "Terms of Service — BPM Finder",
+  "description": "The terms that govern your use of BPM Finder, its free tool and the Pro subscription.",
+  "h1": "Terms of service",
+  "heroText": "These terms cover using the free BPM Finder tool in your browser and the Pro subscription. By using the site you accept them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "What the service does",
+      "body": "BPM Finder analyses an audio file you choose and returns its tempo, musical key and Camelot value. The analysis runs in your browser. You keep all rights to the files you analyse; the site receives none of them."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The service is offered as it is. Detected values are estimates: a song key finder reading a complex mix can miss the key, and a bpm calculator working from a tap tempo input or a sparse beat can return a doubled or halved reading (a double time bpm reading where the underlying beat was counted twice, for example). Check results that matter to your work before you rely on them."
+    },
+    {
+      "id": "subscription",
+      "title": "Pro subscription",
+      "body": "Pro costs $4.99 a month or $49 a year, billed through Stripe. It renews until you cancel, and cancelling stops the next charge. Your plan keeps your batch size at 200 files per batch, CSV export of results and 50 saved playlists while it is active. The full plan comparison is on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Fair use",
+      "body": "Use the tool for the files you have the right to analyse. Do not try to break the site's limits, resell its output as a service, or use it in a way that harms the site or other visitors."
+    },
+    {
+      "id": "who-runs",
+      "title": "Who runs this site",
+      "body": "BPM Finder is an independent site run by its owner. It is not affiliated with, or endorsed by, any of the music platforms, tools or artists named on these pages. Questions about these terms go through the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of service"
+  }
+}

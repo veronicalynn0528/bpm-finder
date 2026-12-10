@@ -1,0 +1,240 @@
+{
+  "title": "BPM Finder — Find the BPM and Key of Any Song in Your Browser",
+  "description": "Free BPM finder that reads any audio file right in your browser. Get the BPM, musical key and Camelot value in seconds — the file never leaves your device.",
+  "h1": "Find the BPM and key of any song",
+  "heroText": "Drop in a song and BPM Finder reads its tempo and key instantly, right in your browser. The file is analysed on your device and never uploaded, and the tool is free: one file at a time gives you the BPM, the key and its Camelot value, with no sign-up and no ads.",
+  "ctas": [
+    {
+      "label": "Analyse a song now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the Pro plan for playlists",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "BPM Finder",
+      "body": "The tool is on this page. Drop an audio file into the window above and it decodes the file on your device, analyses the beat intervals and the harmonic content, and shows the result.",
+      "items": [
+        {
+          "title": "What you get",
+          "body": "BPM (beats per minute), the musical key with major or minor, and the Camelot value DJ software uses. No watermark, no waiting, no account."
+        },
+        {
+          "title": "How to check a result",
+          "body": "Tap along with the beat and the tap counter shows its own BPM, so you can confirm the number by ear. A track detected around 70 BPM may actually be 140: compare both readings before you pick."
+        },
+        {
+          "title": "What it never does",
+          "body": "Your audio is not uploaded anywhere. The analysis runs entirely in your browser, so a file with rights you hold stays on your machine."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the detection works",
+      "body": "Beats per minute, or BPM, is the standard way of stating a piece of music's speed: 60 BPM is one beat every second, 120 BPM is two. Dance, hip-hop and pop are usually stated this way, and DJs rely on the number to [beatmatch](https://en.wikipedia.org/wiki/Tempo) two records so their beats line up. Here is what happens when you drop a file in.",
+      "items": [
+        {
+          "title": "Tempo markings, in BPM",
+          "body": "Classical scores name a pace with Italian words instead of numbers. Allegro sits around 120 to 156 BPM, andante around 76 to 108. The tool gives you the number; the [tempo markings](https://en.wikipedia.org/wiki/Tempo) are just the old names for the same range."
+        },
+        {
+          "title": "Half time BPM",
+          "body": "A detector can read a slow groove at double its pulse or a fast one at half. A 140 BPM drum-and-bass track often reads as 70. Treat the reading and its double or half as one family and choose the number that matches how you count the beat."
+        },
+        {
+          "title": "File types",
+          "body": "MP3, WAV, M4A, FLAC and OGG files all work, and longer files are fine because the analysis samples the recording rather than playing it back."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Your browser decodes the file",
+          "body": "The audio is decoded locally into raw samples. Nothing is sent over the network, which is also why there is no queue: the work starts the moment the file lands."
+        },
+        {
+          "title": "Beat intervals are measured",
+          "body": "The tool looks for repeating pulses in the audio and measures the gaps between them. Those gaps average out to the BPM. Where the guess is ambiguous between a slow and a fast reading, the tap counter lets you settle it by ear."
+        },
+        {
+          "title": "Chroma content is read for the key",
+          "body": "The harmonic content of the recording is summarised into twelve pitch classes. The pattern that best fits becomes the key, shown as a name like F minor and as a Camelot value such as 4A."
+        },
+        {
+          "title": "The result fits your workflow",
+          "body": "A key shown as a Camelot value maps straight onto the [Camelot wheel](https://mixedinkey.com/camelot-wheel/), the number-and-letter ring many DJ apps display. Keys one number apart, or the same number with the other letter, mix together smoothly — that is the idea behind [harmonic mixing](https://mixedinkey.com/harmonic-mixing-guide/)."
+        }
+      ],
+      "table": {
+        "caption": "Typical BPM ranges by style, to sanity-check a reading",
+        "columns": [
+          "Style",
+          "Typical range"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Hip-hop",
+              "80–95 BPM"
+            ],
+            "status": "working",
+            "recordKey": "range-hiphop",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "House",
+              "120–128 BPM"
+            ],
+            "status": "working",
+            "recordKey": "range-house",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "Techno",
+              "130–140 BPM"
+            ],
+            "status": "working",
+            "recordKey": "range-techno",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "Drum and bass",
+              "160–180 BPM"
+            ],
+            "status": "working",
+            "recordKey": "range-dnb",
+            "observedAt": "2026-12-10"
+          }
+        ],
+        "lastCheckedAt": "2026-12-10"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "BPM Finder questions",
+      "body": "Questions people ask before their first detection."
+    },
+    {
+      "id": "start",
+      "title": "Know the tempo before the track ends",
+      "body": "The tool at the top of this page does the whole job in one drop: BPM, key and Camelot value, on your device, for free. Scroll back up and drop your file in."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is BPM Finder really free?",
+      "answer": "Yes. One file at a time is free and complete: BPM, key and Camelot value, with no sign-up and no ads. What costs money is scale — the Pro plan at $4.99 a month analyses up to 200 files in one batch and exports the results as CSV, for whole playlists."
+    },
+    {
+      "question": "Does my audio file get uploaded?",
+      "answer": "No. The file is decoded and analysed inside your own browser tab. Nothing is sent to a server, so your music never leaves your device. You can even run the tool with the network disconnected."
+    },
+    {
+      "question": "Why did my song read as half its tempo?",
+      "answer": "That is the half time reading. A detector can lock onto every other beat of a slow or heavily swung groove, so a 140 BPM track may show as 70. Both numbers describe the same recording. Tap along with the beat and compare the tap counter against the detected value to pick the one that matches how you count."
+    },
+    {
+      "question": "What is a Camelot value?",
+      "answer": "It is a number-and-letter code for a musical key, such as 8A, taken from the Camelot wheel. Keys with the same number, or one number apart, sit side by side on the wheel and mix together cleanly. BPM Finder shows every key both ways: the name, like D minor, and the code."
+    },
+    {
+      "question": "How accurate is the detection?",
+      "answer": "For recordings with a steady, produced beat, the measured beat intervals settle on a stable number, and the tap counter gives you an independent check by ear. Live recordings and free-tempo performances are harder for any detector, so treat the result as a strong reading, not a certified one."
+    },
+    {
+      "question": "Can I analyse a whole playlist?",
+      "answer": "Not on the free tier, which handles one file at a time. The Pro plan takes batches of up to 200 files in one run and exports everything — BPM, key and Camelot value — as CSV you can drop into your DJ software. See the pricing page for the details."
+    },
+    {
+      "question": "Which formats can I drop in?",
+      "answer": "MP3, WAV, M4A, FLAC and OGG all work. The tool analyses audio you have as a file; it does not listen to a stream or identify a song from a name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "BPM Finder",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern web browser",
+        "description": "Free browser-based tool that detects the BPM, musical key and Camelot value of an audio file locally, without uploading it.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is BPM Finder really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. One file at a time is free and complete: BPM, key and Camelot value, with no sign-up and no ads. The Pro plan at $4.99 a month analyses up to 200 files in one batch and exports the results as CSV."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my audio file get uploaded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The file is decoded and analysed inside your own browser tab. Nothing is sent to a server, so your music never leaves your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did my song read as half its tempo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "That is the half time reading. A detector can lock onto every other beat, so a 140 BPM track may show as 70. Tap along with the beat and compare the tap counter against the detected value."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a Camelot value?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A number-and-letter code for a musical key, such as 8A, taken from the Camelot wheel. Keys with the same number, or one number apart, mix together cleanly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How accurate is the detection?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For recordings with a steady, produced beat, the measurement settles on a stable number, and the tap counter gives you an independent check by ear. Live or free-tempo recordings are harder for any detector."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I analyse a whole playlist?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not on the free tier, which handles one file at a time. The Pro plan takes batches of up to 200 files and exports BPM, key and Camelot value as CSV."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which formats can I drop in?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MP3, WAV, M4A, FLAC and OGG all work. The tool analyses a file you have; it does not listen to a stream or identify a song from a name."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Cookies — BPM Finder",
+  "description": "What BPM Finder stores in your browser, and why: it runs no advertising or cross-site tracking cookies.",
+  "h1": "Cookies",
+  "heroText": "BPM Finder keeps this page short because there is little to declare: the site sets no advertising or cross-site tracking cookies.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-is-stored",
+      "title": "What sits in your browser",
+      "body": "The tool works entirely in your browser, so your own device holds your settings and results while you use it. Nothing in that storage follows you to other websites, and no third party reads it."
+    },
+    {
+      "id": "payments-storage",
+      "title": "Payments",
+      "body": "Pro checkout runs on Stripe's own pages, where Stripe's own cookies apply. This site's pages set none of them."
+    },
+    {
+      "id": "more",
+      "title": "More detail",
+      "body": "The [privacy policy](/privacy/) covers the rest: files, messages and what the site sees about a payment."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookies"
+  }
+}

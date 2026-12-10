@@ -1,0 +1,47 @@
+{
+  "title": "Contact BPM Finder",
+  "description": "Write to the BPM Finder team about a result that looks wrong, a missing feature, a billing question or a privacy request.",
+  "h1": "Contact BPM Finder",
+  "heroText": "The fastest way to reach this site is the message form below. Every message lands with the person who runs BPM Finder, and you will get a reply by the address you leave in the form.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Pick the kind of message that fits yours, and include the details listed with it so the reply can be useful on the first answer.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say the song, the BPM, key or Camelot value the tool returned, and what you expected instead. Heavy quantisation or a live recording can throw tempo detection off, and knowing the exact file helps say why."
+        },
+        {
+          "title": "A feature that is missing",
+          "body": "Describe the job you wanted done, not just the control you looked for. For example: playlist bpm analysis for a whole folder of files, a bpm counter that keeps up with a live tap tempo recording, or key detection for a format the tool does not read yet."
+        },
+        {
+          "title": "A billing question",
+          "body": "Name the plan (Pro monthly or Pro yearly) and the receipt email or date of the charge. Questions about what each plan includes are answered on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Say what you want deleted or explained. The [privacy policy](/privacy/) describes what the site keeps, which is little, since songs are analysed in your own browser."
+        }
+      ]
+    },
+    {
+      "id": "what-not",
+      "title": "What this site cannot help with",
+      "body": "BPM Finder is an independent site run by its owner. There is no support for clearing the copyright on a song, no paid mixing or DJ services, and no help with other people's tools. A message about anything outside this site gets a short pointer and no follow-up."
+    },
+    {
+      "id": "how-fast",
+      "title": "How fast you hear back",
+      "body": "Messages are read most days. Most replies go out within a couple of days; a billing question about a live subscription is answered before its next renewal wherever possible."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact BPM Finder"
+  }
+}

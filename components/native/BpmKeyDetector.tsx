@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
 
@@ -430,6 +430,22 @@ export default function BpmKeyDetector({ strings: t }: { strings: UiStrings }) {
   const bpm = result?.bpm;
   const camelot = result?.camelot ?? "";
 
+  // the visitor's one free export: the reading as a small text file
+  const saveHref = useMemo(() => {
+    if (!result) return undefined;
+    const lines = [
+      "BPM Finder result",
+      `File: ${fileName || "unknown"}`,
+      `BPM: ${Math.round(result.bpm)}`,
+      `Half / double: ${result.half} / ${result.double}`,
+      `Key: ${result.keyName}`,
+      `Camelot: ${result.camelot}`,
+    ];
+    return URL.createObjectURL(new Blob([`${lines.join("\n")}\n`], { type: "text/plain" }));
+  }, [result, fileName]);
+  useEffect(() => () => { if (saveHref) URL.revokeObjectURL(saveHref); }, [saveHref]);
+  const saveName = `${(fileName || "result").replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-")}-bpm-key.txt`;
+
   return (
     <div className="tool" data-tool-output data-capability="bpm-key-detector" data-operation="tool-spec" data-state={status} ref={cardRef}>
       <input
@@ -518,6 +534,11 @@ export default function BpmKeyDetector({ strings: t }: { strings: UiStrings }) {
             <span className="off">{t.playClick}</span>
             <span className="on">{t.pauseClick}</span>
           </button>
+          {saveHref && (
+            <a className="save-result" data-shipsite-export="txt" href={saveHref} download={saveName}>
+              Save result (.txt)
+            </a>
+          )}
         </div>
       )}
       <p className="note">

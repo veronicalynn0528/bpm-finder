@@ -228,7 +228,9 @@ function wavBuffer(ctx: AudioContext, bytes: ArrayBuffer): AudioBuffer {
   return buf;
 }
 
-function analyseFile(file: File, onStage: (stage: number) => void): Promise<Analysis> {
+export type { Analysis };
+
+export function analyseFile(file: File, onStage: (stage: number) => void): Promise<Analysis> {
   return new Promise((resolve, reject) => {
     const ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
     const reader = new FileReader();

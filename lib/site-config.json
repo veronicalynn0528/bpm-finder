@@ -219,7 +219,7 @@
       "description": "How BPM detection works, where it fails, and how to verify a reading. See our method, accuracy limits, and tap-along checks before trusting a tempo.",
       "index": true,
       "navLabel": "Accuracy",
-      "lastModified": "2026-12-11",
+      "lastModified": "2026-12-12",
       "canonical": "/accuracy/"
     }
   ],

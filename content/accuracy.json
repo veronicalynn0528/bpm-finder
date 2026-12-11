@@ -50,9 +50,47 @@
       ]
     },
     {
+      "id": "half-double",
+      "title": "Half time and double time: why a reading can be off by exactly a factor of two",
+      "body": "Autocorrelation does not know what a beat is — it knows what repeats. It scores the audio against itself at every candidate interval, and the interval with the strongest repeat wins. The trouble is that rhythm is self-similar: a pattern that repeats every one beat also repeats, just as strongly, every two beats and every four. When the two-beat lag scores marginally higher than the one-beat lag, the detector reports half time double time BPM pairs of the same pulse — a reading of 70 for a track you count at 140, or 128 for one you count at 64. This is the single largest source of disagreement between BPM detection accuracy and your own ears, and it is why every reading here ships with its half-time and double-time equivalents attached.",
+      "items": [
+        {
+          "title": "Where the factor of two comes from",
+          "body": "The algorithm locks onto the strongest repeating interval, not the beat a human counts. Backbeats, two-step patterns and half-time drum grooves make the two-beat or four-beat lag the strongest one, so the reading lands at half of what you tap — or, on sparse material, at double. Neither value is a bug; both describe the same pulse at different resolutions."
+        },
+        {
+          "title": "Which half time or double time BPM is right?",
+          "body": "Both are right about the pulse and only one is right about your workflow. Pick the value that matches how you count the beat, how your DAW grid snaps, or how your DJ software phrases — a 140 detector reading can be worked as 70; a 64 reading can be worked as 128. The number is yours to choose; the ratio between them is fixed."
+        },
+        {
+          "title": "Settle it in seconds",
+          "body": "Tap along with the track and compare your tap rate to the detected number. If your tap feels twice as fast or twice as slow, you are hearing the tempo at half or double the detected value — use the three-step verdict below to decide which reading you keep."
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "title": "Three steps to a verdict: tap along, count bars, listen to the kick drum",
+      "body": "The fastest check needs no music theory, and it takes less time than re-running the analysis. Work through the three steps in order and the half-or-double question answers itself.",
+      "items": [
+        {
+          "title": "1. Tap along",
+          "body": "Play the track and tap a steady pulse in time with what you count as the beat, then compare your tapping rate to the detected number. If they agree, the reading is right. Use the tap pad below to time your taps without guessing."
+        },
+        {
+          "title": "2. Count bars",
+          "body": "Count 8 or 16 bars over a known stretch of the track and time it: bars × 4 beats ÷ seconds = BPM. A bar is four beats no matter how the detector grouped the pulses, so this arithmetic settles the factor of two directly — if 16 bars take 27.4 seconds, the tempo is 140, not 70."
+        },
+        {
+          "title": "3. Listen to the kick drum",
+          "body": "The kick drum marks the beat people move to. If the detected BPM puts the kick on every other count, the detector read the groove at double; if the kick lands twice per counted beat, it read half. Match your grid to the kick, not to the bigger or smaller number."
+        }
+      ]
+    },
+    {
       "id": "hard-cases",
-      "title": "The hardest material to detect",
-      "body": "No detector reads every recording equally well. Expect extra care with:",
+      "title": "When detection misreads: an honest list",
+      "body": "BPM detection accuracy depends on the material as much as on the method. No detector reads every recording equally well, and this one is no exception. Expect extra care — and a tap check before you trust the number — with:",
       "items": [
         {
           "title": "Live recordings",
@@ -68,22 +106,11 @@
         },
         {
           "title": "Sparse percussion",
-          "body": "A lone shaker or a rim click every few beats can leave gaps long enough for the algorithm to pick a different interval than the one you'd tap."
-        }
-      ]
-    },
-    {
-      "id": "verify",
-      "title": "How to verify a reading before you trust it",
-      "body": "The fastest check needs no music theory: tap along. Play the track, tap a steady pulse in time with what you count as the beat, and compare your tapping rate to the detected number. If they agree, the reading is right. If your tap feels twice as fast or twice as slow, you are hearing the tempo at half or double the detected value — and both are valid readings of the same pulse.",
-      "items": [
-        {
-          "title": "Use the half / double check",
-          "body": "Every result shows its half-time and double-time equivalents alongside the detected BPM. A track detected at 140 can legitimately be worked as 70; one detected at 64 can be worked as 128. Choose the value that matches how you count, how your DAW grid behaves, or how your DJ software phrases."
+          "body": "A lone shaker or a rim click every few beats can leave gaps long enough for the algorithm to pick a different interval than the one you'd tap — often a factor of two away from it."
         },
         {
-          "title": "When to re-check",
-          "body": "If your tap disagrees with the number and neither the half nor the double value fits, the audio is likely one of the hard cases above — try a longer, beat-dense section of the file."
+          "title": "Half-time grooves and two-step patterns",
+          "body": "The rhythms in the section above: anything that repeats more strongly over two beats than one invites a half-time reading. It is a misread only if you wanted the other resolution — verify which one you count before you commit it to a grid."
         }
       ]
     },
@@ -101,6 +128,14 @@
     {
       "question": "Why do half-time and double-time readings appear?",
       "answer": "Because rhythm at one tempo is also rhythm at half and double that tempo: a 140 pattern is felt by many people as 70. The detector reports the interval it finds strongest; the half and double values are the same interval halved and doubled, shown so you can choose the reading that matches your counting."
+    },
+    {
+      "question": "How accurate are BPM detectors?",
+      "answer": "On produced music with a steady beat, a good detector lands within a fraction of a BPM of the tempo you would count by ear, and the honest risk is not precision but resolution — a half-time or double-time reading of the same pulse. On live, classical, ambient or sparsely percussive material any detector's reading is an approximation, so run a tap-along check before you trust it."
+    },
+    {
+      "question": "How can I run a BPM accuracy test myself?",
+      "answer": "The three-step verdict above is the test: tap along and compare your rate to the reading, count bars over a timed stretch and do the arithmetic, and check which count the kick drum supports. You can do all three against this site's own detector with the tap pad and drop-in re-check below — no upload, no account, and it costs nothing."
     },
     {
       "question": "When is a detected BPM trustworthy enough to use?",

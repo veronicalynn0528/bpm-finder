@@ -100,6 +100,10 @@ export default function HomePage({ content, config }: { content: any; config: an
           </section>
         )}
 
+        <p className="note start-note">
+          Want to know how the number is measured, and when to double-check it? Read <a href="/accuracy/">BPM detection accuracy: how it works and when to double-check</a>.
+        </p>
+
         {faq && (
           <section className="section wrap faq" id="faq">
             <h2>{faq.title}</h2>

@@ -1,0 +1,110 @@
+{
+  "title": "BPM Detection Accuracy: How Accurate Is BPM Detection?",
+  "description": "How BPM detection works, where it fails, and how to verify a reading. See our method, accuracy limits, and tap-along checks before trusting a tempo.",
+  "h1": "BPM Detection Accuracy: How It Works and When to Double-Check",
+  "heroText": "A BPM number is an interpretation, not a measurement stamped into the audio. This page explains what our detector actually does in your browser, which kinds of music trip it up, and how to check a reading in a few seconds before you trust it.",
+  "ctas": [
+    {
+      "label": "Try the free detection",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-accuracy-means",
+      "title": "What BPM accuracy actually means",
+      "body": "Tempo is inferred from the audio, and four things decide how well that inference goes:",
+      "items": [
+        {
+          "title": "Sample length",
+          "body": "A longer excerpt gives the algorithm more beats to compare against itself. A few seconds of one section can mislead it; a full track steadies the estimate."
+        },
+        {
+          "title": "Transient clarity",
+          "body": "Clean, punchy hits — kick drums, snare, plucked bass — mark beats unmistakably. When everything is soft-edged, the detector has less to grip."
+        },
+        {
+          "title": "Offbeat and pickup starts",
+          "body": "Phrases that begin just before the downbeat, or rhythms that lean on the offbeat, can pull the reading onto the wrong grid."
+        },
+        {
+          "title": "One number, one interpretation",
+          "body": "A single BPM is the algorithm's best reading of one underlying pulse. In a track with an intro, drops and breakdowns, that one number is a summary — not a guarantee that every second of the file sits on it."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How this tool measures BPM",
+      "body": "The whole analysis runs locally in your browser: your file is decoded in place, never uploaded. After decoding, the algorithm detects beat intervals and applies autocorrelation — comparing the audio's rhythmic pattern against itself to find the interval that repeats most strongly. That interval converts to BPM.\n\nThe limits of the method are the limits of autocorrelation: it is very steady on material with a consistent pulse, and it can lock onto a multiple of the true tempo when the rhythm itself is ambiguous. That is why every reading ships with a half-time and double-time check you can use on the spot — see below.",
+      "items": [
+        {
+          "title": "Runs on your device",
+          "body": "Decoding and analysis both happen in the browser tab. Nothing leaves your machine, so the speed of your result depends on your device, and your files stay yours."
+        },
+        {
+          "title": "What the method is good at",
+          "body": "Consistent, percussive material — most produced music: house, techno, pop, hip-hop at steady tempos. Here a single reading is usually the tempo you'd count by ear."
+        }
+      ]
+    },
+    {
+      "id": "hard-cases",
+      "title": "The hardest material to detect",
+      "body": "No detector, local or server-side, reads every recording equally well. Expect extra care with:",
+      "items": [
+        {
+          "title": "Live recordings",
+          "body": "When a band drifts — pushing the chorus, laying back on the bridge — there is no single tempo to find. A detected BPM is an average, useful as a starting point and not as a grid."
+        },
+        {
+          "title": "Classical with expressive timing",
+          "body": "Rubato, accelerando and ritardando mean the tempo is deliberately unstable. Treat any reading as approximate by nature."
+        },
+        {
+          "title": "Ambient with weak beats",
+          "body": "If the pulse is barely there, autocorrelation has little repeating pattern to lock onto. Readings on ambient pads and drones are the least trustworthy on this site."
+        },
+        {
+          "title": "Sparse percussion",
+          "body": "A lone shaker or a rim click every few beats can leave gaps long enough for the algorithm to pick a different interval than the one you'd tap."
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "title": "How to verify a reading before you trust it",
+      "body": "The fastest check needs no music theory: tap along. Play the track, tap a steady pulse in time with what you count as the beat, and compare your tapping rate to the detected number. If they agree, the reading is right. If your tap feels twice as fast or twice as slow, you are hearing the tempo at half or double the detected value — and both are valid readings of the same pulse.",
+      "items": [
+        {
+          "title": "Use the half / double check",
+          "body": "Every result shows its half-time and double-time equivalents alongside the detected BPM. A track detected at 140 can legitimately be worked as 70; one detected at 64 can be worked as 128. Choose the value that matches how you count, how your DAW grid behaves, or how your DJ software phrases."
+        },
+        {
+          "title": "When to re-check",
+          "body": "If your tap disagrees with the number and neither the half nor the double value fits, the audio is likely one of the hard cases above — try a longer, beat-dense section of the file."
+        }
+      ]
+    },
+    {
+      "id": "expectations",
+      "title": "What to expect from browser detection",
+      "body": "We state expectations honestly instead of quoting benchmark figures: on produced music with a clear, steady beat, a local reading is normally the number you would count by ear, and it is the same kind of result a server-side analyzer would give, because the method is the same family. What differs is the pipeline — no upload, no queue — not the mathematics.\n\nIf your work demands a tempo certified against a studio reference — a click track printed during the session, or a tempo map exported from the DAW — that is the ground truth, and no automated detector replaces it. For everything else, detect here, tap to confirm, and use the half/double check to pick the value that fits your workflow."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why do two tools show different BPMs for the same track?",
+      "answer": "They may be reporting different interpretations of the same pulse — one at half time, one at double time — or they analyse a different excerpt of the file and lock onto a different interval. Neither number is wrong so much as both are readings; tap along and pick the one you count."
+    },
+    {
+      "question": "Why do half-time and double-time readings appear?",
+      "answer": "Because rhythm at one tempo is also rhythm at half and double that tempo: a 140 pattern is felt by many people as 70. The detector reports the interval it finds strongest; the half and double values are the same interval halved and doubled, shown so you can choose the reading that matches your counting."
+    },
+    {
+      "question": "When is a detected BPM trustworthy enough to use?",
+      "answer": "When the track has a steady beat, the detection covered a substantial part of the audio, and your tap-along check agrees with the number. If the material is a live recording, classical, ambient or sparsely percussive, treat the reading as a starting point and confirm it by tapping."
+    }
+  ]
+}

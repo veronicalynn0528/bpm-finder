@@ -35,7 +35,6 @@ export function RichBody({ text }: { text: string }) {
 export function LegalDoc({ content, config }: { content: LegalContent; config: Record<string, unknown> }) {
   return (
     <>
-      <a href="#main" className="skip-link">Skip to content</a>
       <SiteHeader config={config as never} />
       <main id="main" className="doc">
         <div className="wrap">

@@ -40,7 +40,7 @@ export default function PricingPage({ content, config }: { content: Record<strin
     priceNote: "for the one song in front of you",
     bullets: [
       "Full BPM, key and Camelot result for one file at a time",
-      "Runs in your browser — no upload, no sign-up",
+      "Decoded and analysed in your own browser with the Web Audio API — no bytes leave your device",
       "Tap tempo and beat-grid readouts included",
     ],
     cta: { label: "Start a free detection", href: "/", product: "", primary: false },  };

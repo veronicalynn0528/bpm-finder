@@ -210,6 +210,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/accuracy/",
+      "contentKey": "accuracy",
+      "role": "guide",
+      "title": "BPM Detection Accuracy: How Accurate Is BPM Detection?",
+      "description": "How BPM detection works, where it fails, and how to verify a reading. See our method, accuracy limits, and tap-along checks before trusting a tempo.",
+      "index": true,
+      "navLabel": "Accuracy",
+      "lastModified": "2026-12-11",
+      "canonical": "/accuracy/"
     }
   ],
   "nav": [
@@ -220,6 +231,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Accuracy",
+      "href": "/accuracy/"
     }
   ],
   "navGroups": [],
@@ -822,6 +837,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Accuracy",
+          "href": "/accuracy/"
         }
       ]
     },

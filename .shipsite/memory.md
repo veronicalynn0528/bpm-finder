@@ -20,4 +20,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-11 · record_fix on this workspace only accepts A-numbered checklist ids (A1…A30); a repair brief's own finding numbers are refused, so map each repair finding to its A id when one exists and otherwise carry verification evide — why: Eight post-launch B findings all failed record_fix with "item is one of A1…A30"; only the two that map to A ids (A1, A12) could be recorded. (from run_211070b8-7b5)
 - 2026-12-10 · 设计交接给构建：check_design 的 changes 参数必须是真实 JSON 对象（顶层契约字段），不能传占位字符串；首屏 h1 需以主关键词开头（"BPM Finder — find the BPM and key of any song…"）才符合同名检查。 — why: 本轮三次 changes 传占位符被拒；首次渲染 h1 缺关键词被要求修改后重渲成功。 (from run_d24ad496-339-design)

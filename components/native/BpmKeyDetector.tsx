@@ -313,6 +313,7 @@ export default function BpmKeyDetector({ strings: t }: { strings: UiStrings }) {
   const audioRef = useRef<{ ctx: AudioContext; stop: () => void } | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const lastFileRef = useRef<File | null>(null);
+  const tapPressRef = useRef(0);
 
   const stages = [t.stageDecode, t.stageBeat, t.stageKey];
   const stagePct = [18, 62, 90];
@@ -325,17 +326,21 @@ export default function BpmKeyDetector({ strings: t }: { strings: UiStrings }) {
       setError("");
       setResult(null);
       setStage(0);
+      // funnel: every analysis press counts, retries included
+      track("tool_used", { tool: "analysis" });
       track("task_start");
       analyseFile(file, setStage)
         .then((a) => {
           setResult(a);
           setStatus("result");
           setStage(3);
+          track("result_received", { tool: "analysis", bpm: Math.round(a.bpm), key: a.keyName });
           track("task_complete", { bpm: a.bpm, key: a.keyName, camelot: a.camelot });
         })
-        .catch(() => {
+        .catch((err: unknown) => {
           setStatus("error");
           setError(t.errDecode);
+          track("processing_failed", { tool: "analysis", reason: err instanceof Error ? err.name.toLowerCase() : "decode_failed" });
           track("task_error");
         });
     },
@@ -381,6 +386,10 @@ export default function BpmKeyDetector({ strings: t }: { strings: UiStrings }) {
 
   const onTap = useCallback(() => {
     const now = performance.now();
+    // funnel: every tap press counts; a per-press attempt id keeps the events
+    // pipeline's 1s repeat window from folding fast taps into one press
+    tapPressRef.current += 1;
+    track("tool_used", { tool: "tap_tempo", attempt_id: `tap-${tapPressRef.current}` });
     setTaps((prev) => {
       const next = [...prev, now].filter((ts) => now - ts < 4000).slice(-12);
       return next;
@@ -396,6 +405,11 @@ export default function BpmKeyDetector({ strings: t }: { strings: UiStrings }) {
     bpm = foldTempo(bpm);
     tapBpm = Math.round(bpm);
   }
+
+  // funnel: the tap counter's BPM reading counts as a result received
+  useEffect(() => {
+    if (tapBpm !== null) track("result_received", { tool: "tap_tempo", bpm: tapBpm });
+  }, [tapBpm]);
 
   const onDrop = (e: React.DragEvent) => {
     e.preventDefault();

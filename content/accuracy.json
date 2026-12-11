@@ -52,7 +52,7 @@
     {
       "id": "hard-cases",
       "title": "The hardest material to detect",
-      "body": "No detector, local or server-side, reads every recording equally well. Expect extra care with:",
+      "body": "No detector reads every recording equally well. Expect extra care with:",
       "items": [
         {
           "title": "Live recordings",
@@ -90,7 +90,7 @@
     {
       "id": "expectations",
       "title": "What to expect from browser detection",
-      "body": "We state expectations honestly instead of quoting benchmark figures: on produced music with a clear, steady beat, a local reading is normally the number you would count by ear, and it is the same kind of result a server-side analyzer would give, because the method is the same family. What differs is the pipeline — no upload, no queue — not the mathematics.\n\nIf your work demands a tempo certified against a studio reference — a click track printed during the session, or a tempo map exported from the DAW — that is the ground truth, and no automated detector replaces it. For everything else, detect here, tap to confirm, and use the half/double check to pick the value that fits your workflow."
+      "body": "We state expectations honestly instead of quoting benchmark figures: on produced music with a clear, steady beat, a local reading is normally the number you would count by ear, and it is the same kind of result any analyzer of this method family gives. What differs is the pipeline — no upload, no queue — not the mathematics.\n\nIf your work demands a tempo certified against a studio reference — a click track printed during the session, or a tempo map exported from the DAW — that is the ground truth, and no automated detector replaces it. For everything else, detect here, tap to confirm, and use the half/double check to pick the value that fits your workflow."
     }
   ],
   "faq": [

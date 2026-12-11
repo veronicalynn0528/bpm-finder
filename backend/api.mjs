@@ -112,18 +112,22 @@ async function handleContact(request, env) {
     return json({ ok: false, error: "rate_limited" }, 429);
   }
   if (env.DB) {
+    const path = new URL(request.url).pathname;
+    const id = [...crypto.randomUUID().replace(/-/g, "")].slice(0, 16).join("");
     await env.DB
       .prepare(
-        "INSERT INTO shipsite_contact_messages (id, name, email, subject, message, user_agent, visit) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)"
+        "INSERT INTO shipsite_contact_messages (id, name, email, subject, message, user_agent, visit, path, payload) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)"
       )
       .bind(
-        crypto.randomUUID(),
+        "msg_" + id,
         String(payload.name ?? "").trim().slice(0, 120) || null,
         email,
         String(payload.subject ?? "").trim().slice(0, 200) || null,
         message,
         request.headers.get("User-Agent")?.slice(0, 400) ?? null,
-        String(payload.visit ?? "").slice(0, 400) || null
+        String(payload.visit ?? "").slice(0, 400) || null,
+        path,
+        JSON.stringify({ name: String(payload.name ?? "").trim(), email, message })
       )
       .run();
   }

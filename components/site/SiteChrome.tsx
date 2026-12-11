@@ -32,6 +32,7 @@ export function SiteHeader({
   const nav = (config.nav ?? []).filter((l) => l.href !== "/");
   return (
     <header className="site">
+      <a href="#main" className="skip-link">Skip to content</a>
       <div className="wrap">
         <Link className="brand" href="/">
           {config.brandLogo ? (

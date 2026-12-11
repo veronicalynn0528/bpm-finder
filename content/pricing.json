@@ -1,8 +1,8 @@
 {
-  "title": "Pricing — Free BPM Detection and the Pro Playlist Plan",
+  "title": "Pricing — BPM Finder Batch Analysis: Free Detection and the Pro Plan",
   "description": "BPM Finder is free for one file at a time. Pro at $4.99 a month analyses playlists of up to 200 files with CSV export. Yearly billing available at $49.",
   "h1": "BPM Finder pricing",
-  "heroText": "Every detection on this site starts free: one file at a time, full BPM, key and Camelot result, no sign-up. Pro exists for the people with a playlist to get through — batch analysis, CSV export and saved results, for less than the price of one coffee a month.",
+  "heroText": "The detection is free on every plan; Pro only changes how much work you can hand it at once — batches of up to 200 files, CSV export into your DJ software, and 50 saved playlists. Pro subscriptions are coming soon; the free detection is live today.",
   "ctas": [
     {
       "label": "Start with a free detection",

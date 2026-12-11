@@ -152,6 +152,10 @@ main{flex:1}
 .btn-primary:hover{background:#F6C465}
 .btn-primary:active{background:#DFA52E}
 .btn-primary[aria-disabled="true"]{background:var(--raised);color:var(--dim);cursor:not-allowed}
+button.primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 28px;border-radius:var(--rs);background:var(--accent);color:var(--ink);font-weight:700;border:2px solid var(--accent);cursor:pointer;transition:background .15s ease}
+button.primary:hover{background:#F6C465;border-color:#F6C465}
+button.primary:active{background:#DFA52E;border-color:#DFA52E}
+button.primary:disabled{background:var(--raised);border-color:var(--raised);color:var(--dim);cursor:not-allowed}
 .plan-note{font-size:0.85rem;color:var(--dim);margin-top:0.5rem}
 footer.site{border-top:1px solid var(--raised);padding:40px 0;color:var(--dim);font-size:14px}
 footer .cols{display:flex;flex-wrap:wrap;gap:48px}

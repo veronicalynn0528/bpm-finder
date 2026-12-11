@@ -10,6 +10,7 @@ export default function ContactPage({ content, config }: { content: Record<strin
   const c = content as {
     h1: string;
     heroText: string;
+    lastUpdated?: string;
     sections?: Section[];
     schema?: unknown;
   };
@@ -25,6 +26,11 @@ export default function ContactPage({ content, config }: { content: Record<strin
         <div className="wrap">
           <h1>{c.h1}</h1>
           <p className="section-lede"><Copy text={c.heroText} /></p>
+          {c.lastUpdated && (
+            <p className="updated">
+              Last updated <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
+            </p>
+          )}
 
           <section id="write" aria-labelledby="write-title" className="doc-body contact-grid">
             <div className="contact-side">

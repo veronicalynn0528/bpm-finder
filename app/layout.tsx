@@ -6,6 +6,7 @@
 import "./globals.css";
 
 import { SiteEvents } from "@/components/SiteEvents";
+import { FunnelEvents } from "@/components/FunnelEvents";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <>
       {children}
       <SiteEvents />
+      <FunnelEvents />
     </>
   );
 }

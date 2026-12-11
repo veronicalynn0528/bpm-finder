@@ -233,3 +233,21 @@ footer .note{margin-top:28px;max-width:90ch}
 .doc-body li{margin-bottom:6px}
 @media(max-width:520px){.points-grid{grid-template-columns:1fr}}
 .btn-primary,::selection{color:var(--on-accent)}
+
+/* Tap tempo + re-check (accuracy page) */
+.tap-pad-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 16px 0; }
+.tap-pad {
+  min-width: 132px; min-height: 64px; border-radius: 14px;
+  border: 2px solid var(--accent, currentColor); background: transparent;
+  color: inherit; font: inherit; font-weight: 600; cursor: pointer;
+  padding: 0 18px;
+}
+.tap-pad:active { transform: scale(0.98); }
+.tap-readout { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tap-drop {
+  border: 2px dashed var(--accent, currentColor); border-radius: 14px;
+  padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+  align-items: flex-start; transition: background 0.15s ease;
+}
+.tap-drop.is-dragging { background: color-mix(in srgb, var(--accent, currentColor) 10%, transparent); }
+.tap-result { margin: 0; font-variant-numeric: tabular-nums; }

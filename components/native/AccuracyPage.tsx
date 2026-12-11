@@ -1,5 +1,6 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Copy } from "./Copy";
+import TapRecheck from "./TapRecheck";
 
 type Item = { title: string; body: string };
 type Section = {
@@ -41,11 +42,12 @@ export default function AccuracyPage({ content, config }: { content: Record<stri
                   ))}
                 </div>
               )}
+              {s.id === "verify" && <TapRecheck />}
             </section>
           ))}
 
           <section id="faq" aria-labelledby="faq-title" className="doc-body faq">
-            <h2 id="faq-title">Accuracy questions</h2>
+            <h2 id="faq-title">Accuracy FAQ</h2>
             <div>
               {(c.faq ?? []).map((q) => (
                 <details key={q.question}>
@@ -68,7 +70,7 @@ export default function AccuracyPage({ content, config }: { content: Record<stri
               </div>
             </div>
             <p className="note start-note">
-              Detect a BPM free, no sign-up, in your browser — then use the half / double check above to confirm it. Curious what the free tool gives you before a paid plan? See <a href="/pricing/">Pricing</a>.
+              Detect a BPM free, no sign-up, in your browser — then use the three-step verdict above to confirm the reading before you trust it.
             </p>
           </section>
         </div>

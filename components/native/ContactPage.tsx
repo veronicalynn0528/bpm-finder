@@ -30,7 +30,7 @@ export default function ContactPage({ content, config }: { content: Record<strin
             <div className="contact-side">
               {whatToWrite && (
                 <>
-                  <h2 id="write-title">{whatToWrite.title}</h2>
+                  <h2 id="what-to-write">{whatToWrite.title}</h2>
                   <p className="section-lede">{whatToWrite.body}</p>
                   <div className="items-grid">
                     {(whatToWrite.items ?? []).map((it) => (

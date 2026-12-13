@@ -1,4 +1,5 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import Link from "next/link";
 import { Copy } from "./Copy";
 import TapRecheck from "./TapRecheck";
 
@@ -70,7 +71,8 @@ export default function AccuracyPage({ content, config }: { content: Record<stri
               </div>
             </div>
             <p className="note start-note">
-              Detect a BPM free, no sign-up, in your browser — then use the three-step verdict above to confirm the reading before you trust it.
+              Detect a BPM free, no sign-up, in your browser — then use the three-step verdict above to confirm the reading before you trust it. No file to hand?{" "}
+              <Link href="/tap-bpm/">Tap the tempo on the Tap BPM page</Link> instead.
             </p>
           </section>
         </div>

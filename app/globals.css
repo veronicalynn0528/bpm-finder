@@ -183,8 +183,8 @@ footer .note{margin-top:28px;max-width:90ch}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* --- additions for sections, states and chrome --- */
-.skip-link{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:circle(0);white-space:nowrap;background:var(--surface);color:var(--text);padding:10px 16px;border-radius:0 0 var(--rs) 0;z-index:50;font-weight:600}
-.skip-link:focus{width:auto;height:auto;overflow:visible;clip-path:none}
+.skip-link{position:absolute;left:0;top:0;transform:translateY(-200%);background:var(--surface);color:var(--text);padding:10px 16px;border-radius:0 0 var(--rs) 0;z-index:50;font-weight:600}
+.skip-link:focus{transform:none}
 .menu-drawer{display:none}
 @media(max-width:900px){
   .menu-drawer{display:grid;gap:4px;padding:12px 24px 20px;border-bottom:1px solid var(--raised)}

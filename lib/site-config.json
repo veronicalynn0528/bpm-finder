@@ -232,6 +232,17 @@
       "navLabel": "Batch BPM analysis",
       "lastModified": "2026-12-13",
       "canonical": "/batch-bpm-analysis/"
+    },
+    {
+      "path": "/tap-bpm/",
+      "contentKey": "tap-bpm",
+      "role": "tool_variant",
+      "title": "Tap BPM — Free Online Tap Tempo Counter",
+      "description": "Song is playing and you don't want to wait for automatic detection? Tap along with the beat and get the BPM instantly — no upload, works right in your browser.",
+      "index": true,
+      "navLabel": "Tap BPM",
+      "lastModified": "2026-12-13",
+      "canonical": "/tap-bpm/"
     }
   ],
   "nav": [
@@ -246,6 +257,10 @@
     {
       "label": "Accuracy",
       "href": "/accuracy/"
+    },
+    {
+      "label": "Tap BPM",
+      "href": "/tap-bpm/"
     },
     {
       "label": "Batch BPM analysis",
@@ -856,6 +871,10 @@
         {
           "label": "Accuracy",
           "href": "/accuracy/"
+        },
+        {
+          "label": "Tap BPM",
+          "href": "/tap-bpm/"
         },
         {
           "label": "Batch BPM analysis",

@@ -1,0 +1,101 @@
+{
+  "title": "Tap BPM — Free Online Tap Tempo Counter",
+  "description": "Song is playing and you don't want to wait for automatic detection? Tap along with the beat and get the BPM instantly — no upload, works right in your browser.",
+  "h1": "Tap BPM — tap along with the beat for an instant tempo",
+  "heroText": "A song is playing and you want its tempo right now. Tap along with the beat and this page reads out a live, averaged BPM — first screen, no upload, nothing to wait for. Your taps never leave your browser.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "tap-tool",
+      "title": "Tap the tempo as you hear it",
+      "body": "Play the song, hit the pad in time with the beat, and the counter does the rest. Each tap is timed, the intervals between your taps are averaged, and the BPM updates live as you keep going. No file to drop, no analysis to run — the tool responds to you in real time, right here on this page.",
+      "items": [
+        {
+          "title": "Live, averaged reading",
+          "body": "The number on the pad is not your last tap's speed — it is the average across your recent taps, so a single mistimed hit doesn't throw the reading off. Keep tapping a few beats and watch it settle."
+        },
+        {
+          "title": "Reset anytime",
+          "body": "Switching songs or losing the beat? Clear the counter and start fresh. Your taps exist only in this browser tab; nothing is recorded or sent anywhere."
+        }
+      ]
+    },
+    {
+      "id": "why-tapping",
+      "title": "Why tapping beats eyeballing the beat",
+      "body": "You could watch a waveform and guess the spacing — that's essentially what an automatic detector does. Your ear is better at this job than your eye.",
+      "items": [
+        {
+          "title": "Your ear locks on",
+          "body": "Humans are built to find a pulse. When you tap along, you're not estimating — you're entraining to the beat, the same skill that makes you nod your head without deciding to. The tempo you feel is usually the tempo the song is actually at."
+        },
+        {
+          "title": "Averaging absorbs mistakes",
+          "body": "Everyone taps early or late sometimes. Because the reading is averaged over several taps, one rushed or lazy hit gets diluted by the rest instead of becoming the answer. Visual guessing has no such correction — one misjudged gap and your estimate drifts."
+        }
+      ]
+    },
+    {
+      "id": "half-double",
+      "title": "Half time or double time: two readings, one pulse",
+      "body": "Tap a slow-feeling ballad and your counter might read 140 while a friend taps the same song at 70. Neither of you is wrong — you're counting the same pulse at different resolutions. Every tempo has a half time BPM and a double time BPM, and both describe the beat honestly. The one you keep should match how you'll use it: match your DJ software's phrasing, your DAW's grid, or whatever count feels natural when you move to the music. If you want the full story on why this ambiguity exists — in your ear and in every detection algorithm — the [accuracy page on this site](/accuracy/) walks through it in detail."
+    },
+    {
+      "id": "when-to-tap",
+      "title": "Where tapping is the right tool",
+      "body": "Tapping isn't the fallback — for some material it's the only method that works, because there's no file to analyze or nothing in the audio for an algorithm to grip.",
+      "items": [
+        {
+          "title": "Live sets",
+          "body": "A band pushing the chorus and laying back on the bridge has no single tempo to detect — a live recording averages out, but what you hear right now is what you can tap right now."
+        },
+        {
+          "title": "Vinyl with no metadata",
+          "body": "A record sleeve rarely states a tempo and there's no file to drag anywhere. The turntable is playing, so tap what's coming out of the speakers."
+        },
+        {
+          "title": "Instrumental and drum-only passages",
+          "body": "Detectors lean on rhythmic anchors in the mix. A sparse drum intro or a solo passage with no vocals can leave an algorithm guessing, while your ear finds the pulse immediately."
+        }
+      ]
+    },
+    {
+      "id": "with-detection",
+      "title": "Tapping and automatic detection, working together",
+      "body": "Tapping and file detection answer each other's doubts. If the [homepage BPM Finder](/) gives you a reading from an uploaded-or-rather-never-uploaded file, tap along and compare: agree, and you can trust the number; disagree by a factor of two, and you've caught the half-time/double-time question before it costs you. Or run it the other way — tap first to get a feel for the tempo, then let automatic detection fill in the exact value. Both run locally in your browser: nothing you tap and no file you analyze is uploaded.",
+      "items": [
+        {
+          "title": "Confirm or correct a file result",
+          "body": "Use the tap pad on this page as the human check on an automatic reading — the fastest way to catch a misread before it reaches your set."
+        },
+        {
+          "title": "Cross-check by file",
+          "body": "When you have the audio file itself, the homepage BPM Finder analyzes it locally and pairs the tempo with key detection."
+        }
+      ]
+    },
+    {
+      "id": "start-tapping",
+      "title": "Start tapping now",
+      "body": "The pad at the top of this page is live and waiting. Play your song, tap the beat, and you'll have a BPM in a few taps — no upload, no account, no waiting."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many taps do I need for a stable reading?",
+      "answer": "Keep tapping until the number stops moving — for most songs that takes somewhere around eight to sixteen taps. The reading is averaged, so more taps mean more single mistimed hits absorbed and a steadier figure."
+    },
+    {
+      "question": "What if my taps drift or I lose the beat?",
+      "answer": "Reset the counter and start again over a stretch of the song with a clear, steady pulse — a chorus usually beats an intro. Tapping a section where the groove is unambiguous gives the average far less to correct."
+    },
+    {
+      "question": "Does tapping work on mobile?",
+      "answer": "Yes. The pad responds to touch, so you can tap the tempo from a phone or tablet with the same live, averaged reading as on desktop."
+    },
+    {
+      "question": "Is anything I tap uploaded?",
+      "answer": "No. Tap timing is processed entirely in your browser tab — nothing is recorded, stored or sent to a server, and the same is true of files analyzed with the site's detection."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "title": "Batch BPM Analysis: Find the BPM of Many Songs at Once",
+  "description": "Analyze the BPM of many tracks in one pass with batch analysis. How it works, accuracy by format, and how to export results for playlists and DJ sets.",
+  "h1": "Batch BPM Analysis: Find the BPM of Many Songs at Once",
+  "heroText": "Batch BPM analysis runs the same detection across a whole playlist in one pass — paste a list or load several files, get a BPM for each track, and export the results. No checking songs one by one, and nothing leaves your browser.",
+  "ctas": [
+    {
+      "label": "Open the BPM finder",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What batch BPM analysis is — and who it's for",
+      "body": "Batch analysis answers one question many times over: instead of loading a track, reading its BPM, and repeating, you hand the tool a batch — a pasted list or several audio files — and receive a tempo for each one in a single run.\n\nIt earns its keep wherever the same task repeats across many tracks:",
+      "items": [
+        {
+          "title": "DJs preparing a set",
+          "body": "Sort an entire playlist by tempo before you build the set, instead of beatmatching blind or checking tracks mid-session."
+        },
+        {
+          "title": "Producers organizing sample folders",
+          "body": "Group loops and stems by speed so the right candidates are at hand when a project calls for a specific tempo."
+        },
+        {
+          "title": "Video editors cutting to the beat",
+          "body": "Get BPMs for every music option at once, then pick the track whose pulse matches the edit."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works-here",
+      "title": "How batch analysis works on this site",
+      "body": "Batch mode uses the same detection engine as the single-track tool — nothing about the analysis changes when many tracks run together. Each file is still decoded and analyzed locally in your own browser tab; the batch simply moves through them one after another while you watch the results fill in.\n\nBatch detection, together with CSV export of the results, is part of the Pro plan. See the [pricing page](/pricing/) for what the plan includes."
+    },
+    {
+      "id": "accuracy",
+      "title": "How accurate the readings are",
+      "body": "Every reading in a batch comes from the same method as a single-track reading: the audio is compared against itself to find the strongest repeating beat interval. That means the strengths and the weak spots carry over too — clean, steady percussion reads reliably, while ambient pads, live recordings and sparse grooves deserve a second listen.\n\nHow the method works, its limits per material, and how to verify a reading before you trust it are covered in full on [our accuracy page](/accuracy/) — the same guidance applies to every track in a batch."
+    },
+    {
+      "id": "export",
+      "title": "Exporting and organizing the results",
+      "body": "When the batch finishes, export the results as a CSV: one row per track with its detected BPM, ready to drop into a spreadsheet or any tool that reads tempo metadata. From there the results slot straight into real workflows:",
+      "items": [
+        {
+          "title": "DJ sets",
+          "body": "Sort the CSV by BPM to plan harmonic and tempo-compatible transitions, then import the playlist into your DJ software with tempos already known."
+        },
+        {
+          "title": "Production folders",
+          "body": "Rename or tag sample packs with their detected tempos so a 90 BPM loop never hides in a 140 BPM folder again."
+        },
+        {
+          "title": "Video edit prep",
+          "body": "Keep a CSV of your licensed music library with BPMs attached, and pick a track for the cut without auditioning each one."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Your files stay on your machine",
+      "body": "Batch analysis changes how many tracks are processed, not where they are processed. Files are decoded and analyzed inside your browser and are never uploaded — the same is true in single-track use. There is no server queue, no upload wait, and no copy of your music anywhere but your own device. You can watch the network tab and confirm it."
+    },
+    {
+      "id": "run-a-batch",
+      "title": "Running your first batch",
+      "body": "Start at [the main BPM finder](/): drop in a single track for a free local reading, or step up to batch mode on the Pro plan to process a whole playlist and export the results as CSV. Either way, the analysis happens in your browser and the tempo is in your hands in seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need the Pro plan to analyze a single track?",
+      "answer": "No — single-track detection is free and runs in your browser with no account. Pro adds batch detection and CSV export."
+    },
+    {
+      "question": "What file types can I batch?",
+      "answer": "The common audio formats are supported; how detection performs on each kind of material is described in detail on [our accuracy page](/accuracy/) rather than summarized here."
+    },
+    {
+      "question": "Can a batch reading be wrong by half or double the tempo?",
+      "answer": "It can, on rhythmically ambiguous material — the same factor-of-two behavior single-track detection has. Each result includes its half-time and double-time equivalents so you can pick the resolution your workflow counts in."
+    }
+  ]
+}

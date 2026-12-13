@@ -62,7 +62,7 @@
     {
       "id": "with-detection",
       "title": "Tapping and automatic detection, working together",
-      "body": "Tapping and file detection answer each other's doubts. If the [homepage BPM Finder](/) gives you a reading from an uploaded-or-rather-never-uploaded file, tap along and compare: agree, and you can trust the number; disagree by a factor of two, and you've caught the half-time/double-time question before it costs you. Or run it the other way — tap first to get a feel for the tempo, then let automatic detection fill in the exact value. Both run locally in your browser: nothing you tap and no file you analyze is uploaded.",
+      "body": "Tapping and file detection answer each other's doubts. If the [homepage BPM Finder](/) gives you a reading from a file that is never uploaded — it never leaves your device — tap along and compare: agree, and you can trust the number; disagree by a factor of two, and you've caught the half-time/double-time question before it costs you. Or run it the other way — tap first to get a feel for the tempo, then let automatic detection fill in the exact value. Both run locally in your browser: nothing you tap and no file you analyze is uploaded.",
       "items": [
         {
           "title": "Confirm or correct a file result",
@@ -95,7 +95,7 @@
     },
     {
       "question": "Is anything I tap uploaded?",
-      "answer": "No. Tap timing is processed entirely in your browser tab — nothing is recorded, stored or sent to a server, and the same is true of files analyzed with the site's detection."
+      "answer": "No. Tap timing is processed entirely in your browser tab — nothing is recorded, stored or uploaded, and the same is true of files analyzed with the site's detection: they are decoded in place and never uploaded."
     }
   ]
 }

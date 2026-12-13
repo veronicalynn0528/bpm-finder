@@ -5,6 +5,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import AccuracyPage from "./AccuracyPage";
+import BatchBpmAnalysisPage from "./BatchBpmAnalysisPage";
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
@@ -26,6 +27,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/accuracy/": AccuracyPage,
+  "/batch-bpm-analysis/": BatchBpmAnalysisPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,

@@ -221,6 +221,17 @@
       "navLabel": "Accuracy",
       "lastModified": "2026-12-12",
       "canonical": "/accuracy/"
+    },
+    {
+      "path": "/batch-bpm-analysis/",
+      "contentKey": "batch-bpm-analysis",
+      "role": "guide",
+      "title": "Batch BPM Analysis: Find the BPM of Many Songs at Once",
+      "description": "Analyze the BPM of many tracks in one pass with batch analysis. How it works, accuracy by format, and how to export results for playlists and DJ sets.",
+      "index": true,
+      "navLabel": "Batch BPM analysis",
+      "lastModified": "2026-12-13",
+      "canonical": "/batch-bpm-analysis/"
     }
   ],
   "nav": [
@@ -235,6 +246,10 @@
     {
       "label": "Accuracy",
       "href": "/accuracy/"
+    },
+    {
+      "label": "Batch BPM analysis",
+      "href": "/batch-bpm-analysis/"
     }
   ],
   "navGroups": [],
@@ -841,6 +856,10 @@
         {
           "label": "Accuracy",
           "href": "/accuracy/"
+        },
+        {
+          "label": "Batch BPM analysis",
+          "href": "/batch-bpm-analysis/"
         }
       ]
     },

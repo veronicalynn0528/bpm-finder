@@ -19,7 +19,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-f87d6274-5e3-bpm-finder.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://bpm-finder.veronicalynn0528.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
 [env.preview]
@@ -44,7 +44,7 @@ database_name = "bpm-finder-db-preview"
 database_id = "c6b484dc-5e4c-409c-8635-9ef5190983a9"
 
 [env.preview.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-f87d6274-5e3-bpm-finder.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://bpm-finder-preview.veronicalynn0528.workers.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
 [env.production]
@@ -69,5 +69,5 @@ database_name = "bpm-finder-db"
 database_id = "065bb568-50a6-4874-980a-e4c51308c7be"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-f87d6274-5e3-bpm-finder.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://bpm-finder.veronicalynn0528.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"

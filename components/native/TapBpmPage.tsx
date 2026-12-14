@@ -42,6 +42,21 @@ export default function TapBpmPage({ content, config }: { content: Record<string
                   ))}
                 </div>
               )}
+              {s.id === "half-double" && (
+                <figure className="table-fig">
+                  <table>
+                    <caption>The same pulse, two honest counts</caption>
+                    <thead>
+                      <tr><th scope="col">What you tap</th><th scope="col">Half time</th><th scope="col">Double time</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">You tap 140, your friend taps 70</th><td>70</td><td>280</td></tr>
+                      <tr><th scope="row">You tap 128, a grid expects 64</th><td>64</td><td>256</td></tr>
+                    </tbody>
+                  </table>
+                  <figcaption>Neither reading is wrong — keep the one that matches how you count, your DAW grid or your DJ software.</figcaption>
+                </figure>
+              )}
               {s.id === "tap-tool" && <TapPad />}
               {s.id === "start-tapping" && (
                 <div className="start-ctas">

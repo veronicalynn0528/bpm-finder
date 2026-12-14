@@ -78,9 +78,9 @@ nav.main a[aria-current="page"]{color:var(--text)}
 .drawer a{display:block;padding:12px 0;color:var(--text);text-decoration:none;font-weight:500}
 .drawer.open{display:block}
 main{flex:1}
-.hero{padding:36px 0 12px}
-.hero h1{font-size:var(--type-display);line-height:1.1;font-weight:700;max-width:22ch}
-.hero .lede{color:var(--dim);max-width:min(88ch,740px);margin-top:20px}
+.hero{padding:20px 0 8px}
+.hero h1{font-size:clamp(26px,2.9vw,34px);line-height:1.15;font-weight:700;max-width:none}
+.hero .lede{color:var(--dim);max-width:var(--measure);margin-top:16px}
 /* tool card */
 .tool{background:var(--surface);border:1px solid var(--raised);border-radius:var(--r);padding:28px;margin:20px 0 0}
 .tool[data-state="working"] .dropzone{border-color:var(--raised)}
@@ -127,7 +127,7 @@ main{flex:1}
 .section{padding:var(--space-section) 0}
 .section h2{font-size:var(--type-title);margin-bottom:16px;max-width:28ch}
 .two{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:start}
-.two p{color:var(--dim);max-width:min(80ch,740px);margin-bottom:14px}
+.two p{color:var(--dim);max-width:var(--measure);margin-bottom:14px}
 .two figure{background:var(--surface);border-radius:var(--r);padding:16px}
 .two img{width:100%;height:auto;border-radius:var(--rs);display:block}
 .two figcaption{color:var(--dim);font-size:14px;margin-top:10px}
@@ -209,10 +209,10 @@ header.site a.skip-link{position:static;width:auto;height:auto;overflow:visible;
 .readout.lit .value{color:var(--accent)}
 .readout.lit{animation:lightup .2s ease-out}
 @keyframes lightup{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
-.section-lede{color:var(--dim);max-width:min(80ch,740px);margin-bottom:20px}
+.section-lede{color:var(--dim);max-width:var(--measure);margin-bottom:20px}
 .updated{font-size:14px;color:var(--dim);margin-top:10px}
 /* detection pipeline strip — a visual anchor in the long reading flow */
-.pipeline{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;max-width:min(80ch,740px)}
+.pipeline{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;max-width:var(--measure)}
 .pipeline .stage{flex:1 1 160px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--raised);border-radius:var(--rs);padding:12px 14px;color:var(--dim);font-size:14px}
 .pipeline .stage b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:13px}
 .points-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
@@ -230,22 +230,22 @@ header.site a.skip-link{position:static;width:auto;height:auto;overflow:visible;
 .start-ctas{display:flex;gap:14px;flex-wrap:wrap}
 .btn-quiet{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:var(--rs);border:1px solid var(--teal);color:var(--text);font-weight:600;text-decoration:none;cursor:pointer}
 .btn-quiet:hover{border-color:var(--accent)}
-.start-note{max-width:min(80ch,740px);margin-top:16px}
+.start-note{max-width:var(--measure-note);margin-top:16px}
 /* legal / doc pages */
 .doc{padding:56px 0}
 .doc h1{font-size:clamp(30px,4vw,42px);max-width:22ch}
-.doc .lede{color:var(--dim);max-width:65ch;margin-top:12px}
+.doc .lede{color:var(--dim);max-width:var(--measure);margin-top:12px}
 .doc .updated{color:var(--dim);font-size:14px;margin-top:10px}
-.doc-body{display:grid;grid-template-columns:1fr;gap:8px;max-width:min(80ch,740px);margin-top:36px}
+.doc-body{display:grid;grid-template-columns:1fr;gap:8px;max-width:var(--measure);margin-top:36px}
 .doc-body section{padding-top:24px}
-.doc-body h2{font-size:22px;margin-bottom:10px;max-width:28ch}
+.doc-body h2{font-size:22px;margin-bottom:10px;max-width:32ch}
 .doc-body p{color:var(--dim);margin-bottom:12px}
 .doc-body ul{color:var(--dim);padding-left:20px;margin-bottom:12px}
 .doc-body li{margin-bottom:6px}
 /* keep the CTA panel's text on the column edge the other blocks share */
 /* contact page: wide reading column beside the form column */
 .contact-grid{grid-template-columns:minmax(0,1fr) minmax(280px,320px);gap:48px;max-width:none;align-items:start}
-.contact-side p,.contact-side li{max-width:min(80ch,740px)}
+.contact-side p,.contact-side li{max-width:var(--measure)}
 .contact-side .items-grid{grid-template-columns:1fr;gap:16px}
 @media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.points-grid{grid-template-columns:1fr}}
@@ -275,12 +275,23 @@ header.site a.skip-link{position:static;width:auto;height:auto;overflow:visible;
 h1,h2,h3{text-wrap:balance}
 .lede,.section-lede{text-wrap:balance}
 p,li{text-wrap:pretty}
+:root{--measure:660px;--measure-note:560px}
 .section h2,.doc h2{max-width:32ch}
 /* One measure for all reading text (QA: reading-rhythm 45-90 cpl), shared across every page */
-main p,main li{max-width:min(80ch,740px);text-wrap:pretty}
+main p,main li{max-width:var(--measure);text-wrap:pretty}
 main h1,main h2,main h3{max-width:32ch;text-wrap:balance}
-.steps{grid-template-columns:1fr;gap:16px}
-.steps li{max-width:min(80ch,740px)}
+/* Steps as a scannable timeline: a numbered chip anchors each item (QA: ol.steps wall) */
+.steps{grid-template-columns:1fr;gap:12px;counter-reset:step}
+.steps li{max-width:var(--measure);display:grid;grid-template-columns:40px 1fr;column-gap:14px;background:none;border:none;padding:0}
+.steps li::before{counter-increment:step;content:counter(step);display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14px;grid-row:1/span 2}
+.steps li h3{grid-column:2;margin:0 0 2px;font-size:16px}
+.steps li h3::before{content:none}
+.steps li p{grid-column:2;margin:0;color:var(--dim);font-size:15px}
+/* Example of the product's own result — a visual anchor in the reading flow */
+.demo-readout{display:flex;gap:32px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.demo-readout .cell{display:flex;flex-direction:column;gap:2px}
+.demo-readout .num{font-size:34px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
+.demo-readout .lbl{font-size:13px;color:var(--dim)}
 .points-grid{grid-template-columns:1fr;gap:16px}
 @media(max-width:900px){
   .points-grid{grid-template-columns:1fr}

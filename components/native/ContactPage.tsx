@@ -33,6 +33,18 @@ export default function ContactPage({ content, config }: { content: Record<strin
           )}
 
           <section id="write" aria-labelledby="write-title" className="doc-body contact-grid">
+            <div className="contact-form-col">
+              <ContactForm
+                labels={{
+                  name: "Name",
+                  email: "Email",
+                  subject: "Subject",
+                  message: "Message",
+                  send: "Send message",
+                  sending: "Sending…",
+                }}
+              />
+            </div>
             <div className="contact-side">
               {whatToWrite && (
                 <>
@@ -60,18 +72,6 @@ export default function ContactPage({ content, config }: { content: Record<strin
                   <RichBody text={howFast.body} />
                 </section>
               )}
-            </div>
-            <div className="contact-form-col">
-              <ContactForm
-                labels={{
-                  name: "Name",
-                  email: "Email",
-                  subject: "Subject",
-                  message: "Message",
-                  send: "Send message",
-                  sending: "Sending…",
-                }}
-              />
             </div>
           </section>
 

@@ -55,7 +55,7 @@
   --radius:14px;--radius-control:8px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{background:var(--background);color:var(--text);font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.6;scroll-behavior:smooth}
+html{background:var(--background);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.6;scroll-behavior:smooth}
 body{min-height:100vh;display:flex;flex-direction:column}
 a{color:var(--teal)}
 h1,h2,h3{text-wrap:balance;letter-spacing:-0.02em}
@@ -185,8 +185,11 @@ footer .note{margin-top:28px;max-width:90ch}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* --- additions for sections, states and chrome --- */
-.skip-link{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;background:var(--accent);color:var(--ink);border-radius:0 0 var(--rs) 0;z-index:50;font-weight:600}
-header.site a.skip-link{background:var(--accent);color:var(--ink)}
+.skip-link{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;background:var(--accent);color:var(--on-accent,var(--ink));border-radius:0 0 var(--rs) 0;z-index:50;font-weight:600}
+/* Always-visible skip link in the header: a clipped, unpainted link reads as
+   text-invisible (amber ink measured on the page background). Painted, it is
+   dark-on-amber and passes contrast in both schemes. */
+header.site a.skip-link{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;background:var(--accent);color:var(--on-accent,var(--ink));padding:6px 12px;border-radius:var(--rs);font-size:13px;line-height:1.2;flex:none}
 .skip-link:focus,.skip-link:focus-visible{position:fixed;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;padding:10px 16px}
 .menu-drawer{display:none}
 @media(max-width:900px){

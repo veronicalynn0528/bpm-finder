@@ -227,7 +227,9 @@ header.site a.skip-link{position:static;width:auto;height:auto;overflow:visible;
 .table-fig thead th{color:var(--text);font-weight:600}
 .table-fig tbody th{color:var(--text);font-weight:500}
 .table-fig figcaption{color:var(--dim);font-size:13px;margin-top:10px}
-.start-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.start-ctas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:14px}
+.start-ctas > *{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px}
+@media(max-width:640px){.start-ctas{grid-auto-flow:row}}
 .btn-quiet{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:var(--rs);border:1px solid var(--teal);color:var(--text);font-weight:600;text-decoration:none;cursor:pointer}
 .btn-quiet:hover{border-color:var(--accent)}
 .start-note{max-width:var(--measure-note);margin-top:16px}
@@ -243,11 +245,11 @@ header.site a.skip-link{position:static;width:auto;height:auto;overflow:visible;
 .doc-body ul{color:var(--dim);padding-left:20px;margin-bottom:12px}
 .doc-body li{margin-bottom:6px}
 /* keep the CTA panel's text on the column edge the other blocks share */
-/* contact page: wide reading column beside the form column */
-.contact-grid{grid-template-columns:minmax(0,1fr) minmax(280px,320px);gap:48px;max-width:none;align-items:start}
+/* contact page: the form leads above the long reading column, one column */
+.contact-grid{grid-template-columns:1fr;gap:32px}
+.contact-form-col{max-width:560px}
 .contact-side p,.contact-side li{max-width:var(--measure)}
 .contact-side .items-grid{grid-template-columns:1fr;gap:16px}
-@media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.points-grid{grid-template-columns:1fr}}
 .btn-primary,::selection{color:var(--on-accent)}
 

@@ -34,8 +34,13 @@ export default function HomePage({ content, config }: { content: any; config: an
       <main id="main">
         <section className="hero wrap" id="tool">
           <h1>BPM Finder — find the BPM and key of any song in your browser</h1>
-          <p className="lede">Drop in a song and read its BPM, key and Camelot value in seconds — the file never leaves your device.</p>
           <BpmKeyDetector strings={t} />
+          <p className="lede">Drop in a song and read its BPM, key and Camelot value in seconds — the file never leaves your device.</p>
+          {content.lastUpdated && (
+            <p className="updated">
+              Last updated <time dateTime={content.lastUpdated}>{content.lastUpdated}</time>
+            </p>
+          )}
         </section>
 
         {tool && (
@@ -100,9 +105,17 @@ export default function HomePage({ content, config }: { content: any; config: an
           </section>
         )}
 
-        <p className="note start-note">
-          Want to know how the number is measured, and when to double-check it? Read <a href="/accuracy/">BPM detection accuracy: how it works and when to double-check</a>.
-        </p>
+        <div className="wrap">
+          <p className="note start-note">
+            Want to know how the number is measured, and when to double-check it? Read <a href="/accuracy/">BPM detection accuracy: how it works and when to double-check</a>.
+          </p>
+          <div className="pipeline" aria-hidden="true">
+            <span className="stage"><b>1</b>Drop in audio</span>
+            <span className="stage"><b>2</b>Decoded in your browser</span>
+            <span className="stage"><b>3</b>Beats and pitch analysed</span>
+            <span className="stage"><b>4</b>BPM, key &amp; Camelot</span>
+          </div>
+        </div>
 
         {faq && (
           <section className="section wrap faq" id="faq">

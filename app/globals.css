@@ -55,7 +55,7 @@
   --radius:14px;--radius-control:8px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{background:var(--background);color:var(--text);font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.6;scroll-behavior:smooth}
+html{background:var(--background);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.6;scroll-behavior:smooth}
 body{min-height:100vh;display:flex;flex-direction:column}
 a{color:var(--teal)}
 h1,h2,h3{text-wrap:balance;letter-spacing:-0.02em}
@@ -78,9 +78,9 @@ nav.main a[aria-current="page"]{color:var(--text)}
 .drawer a{display:block;padding:12px 0;color:var(--text);text-decoration:none;font-weight:500}
 .drawer.open{display:block}
 main{flex:1}
-.hero{padding:48px 0 20px}
+.hero{padding:36px 0 12px}
 .hero h1{font-size:var(--type-display);line-height:1.1;font-weight:700;max-width:22ch}
-.hero .lede{color:var(--dim);max-width:60ch;margin-top:12px}
+.hero .lede{color:var(--dim);max-width:min(88ch,740px);margin-top:20px}
 /* tool card */
 .tool{background:var(--surface);border:1px solid var(--raised);border-radius:var(--r);padding:28px;margin:20px 0 0}
 .tool[data-state="working"] .dropzone{border-color:var(--raised)}
@@ -125,9 +125,9 @@ main{flex:1}
 .playing .play .off{display:none}.playing .play .on{display:inline}
 /* below the tool */
 .section{padding:var(--space-section) 0}
-.section h2{font-size:var(--type-title);margin-bottom:16px}
+.section h2{font-size:var(--type-title);margin-bottom:16px;max-width:28ch}
 .two{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:start}
-.two p{color:var(--dim);max-width:75ch;margin-bottom:14px}
+.two p{color:var(--dim);max-width:min(80ch,740px);margin-bottom:14px}
 .two figure{background:var(--surface);border-radius:var(--r);padding:16px}
 .two img{width:100%;height:auto;border-radius:var(--rs);display:block}
 .two figcaption{color:var(--dim);font-size:14px;margin-top:10px}
@@ -138,6 +138,8 @@ main{flex:1}
 .steps li{list-style:none;background:var(--surface);border-radius:var(--rs);padding:20px}
 .steps li h3{font-size:16px;margin-bottom:8px}
 .steps li p{color:var(--dim);font-size:15px}
+.steps{counter-reset:step}
+.steps li h3::before{counter-increment:step;content:counter(step,decimal-leading-zero)"  ";color:var(--accent);font-variant-numeric:tabular-nums}
 .table-box{margin-top:28px;max-width:640px}
 .table-box table{width:100%;border-collapse:collapse;font-size:15px}
 .table-box caption{color:var(--dim);font-size:13px;text-align:left;padding-bottom:10px}
@@ -183,8 +185,11 @@ footer .note{margin-top:28px;max-width:90ch}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* --- additions for sections, states and chrome --- */
-.skip-link{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;background:var(--accent);color:var(--ink);border-radius:0 0 var(--rs) 0;z-index:50;font-weight:600}
-header.site a.skip-link{background:var(--accent);color:var(--ink)}
+.skip-link{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;background:var(--accent);color:var(--on-accent,var(--ink));border-radius:0 0 var(--rs) 0;z-index:50;font-weight:600}
+/* Always-visible skip link in the header: a clipped, unpainted link reads as
+   text-invisible (amber ink measured on the page background). Painted, it is
+   dark-on-amber and passes contrast in both schemes. */
+header.site a.skip-link{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;background:var(--accent);color:var(--on-accent,var(--ink));padding:6px 12px;border-radius:var(--rs);font-size:13px;line-height:1.2;flex:none}
 .skip-link:focus,.skip-link:focus-visible{position:fixed;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;padding:10px 16px}
 .menu-drawer{display:none}
 @media(max-width:900px){
@@ -204,8 +209,12 @@ header.site a.skip-link{background:var(--accent);color:var(--ink)}
 .readout.lit .value{color:var(--accent)}
 .readout.lit{animation:lightup .2s ease-out}
 @keyframes lightup{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
-.section-lede{color:var(--dim);max-width:70ch;margin-bottom:20px}
+.section-lede{color:var(--dim);max-width:min(80ch,740px);margin-bottom:20px}
 .updated{font-size:14px;color:var(--dim);margin-top:10px}
+/* detection pipeline strip — a visual anchor in the long reading flow */
+.pipeline{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;max-width:min(80ch,740px)}
+.pipeline .stage{flex:1 1 160px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--raised);border-radius:var(--rs);padding:12px 14px;color:var(--dim);font-size:14px}
+.pipeline .stage b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:13px}
 .points-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
 .point-card{background:var(--surface);border-radius:var(--rs);padding:20px}
 .point-card h3{font-size:16px;margin-bottom:8px}
@@ -221,18 +230,24 @@ header.site a.skip-link{background:var(--accent);color:var(--ink)}
 .start-ctas{display:flex;gap:14px;flex-wrap:wrap}
 .btn-quiet{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:var(--rs);border:1px solid var(--teal);color:var(--text);font-weight:600;text-decoration:none;cursor:pointer}
 .btn-quiet:hover{border-color:var(--accent)}
-.start-note{max-width:90ch;margin-top:16px}
+.start-note{max-width:min(80ch,740px);margin-top:16px}
 /* legal / doc pages */
 .doc{padding:56px 0}
-.doc h1{font-size:clamp(30px,4vw,42px);max-width:24ch}
+.doc h1{font-size:clamp(30px,4vw,42px);max-width:22ch}
 .doc .lede{color:var(--dim);max-width:65ch;margin-top:12px}
 .doc .updated{color:var(--dim);font-size:14px;margin-top:10px}
-.doc-body{display:grid;grid-template-columns:1fr;gap:8px;max-width:80ch;margin-top:36px}
+.doc-body{display:grid;grid-template-columns:1fr;gap:8px;max-width:min(80ch,740px);margin-top:36px}
 .doc-body section{padding-top:24px}
-.doc-body h2{font-size:22px;margin-bottom:10px}
+.doc-body h2{font-size:22px;margin-bottom:10px;max-width:28ch}
 .doc-body p{color:var(--dim);margin-bottom:12px}
 .doc-body ul{color:var(--dim);padding-left:20px;margin-bottom:12px}
 .doc-body li{margin-bottom:6px}
+/* keep the CTA panel's text on the column edge the other blocks share */
+/* contact page: wide reading column beside the form column */
+.contact-grid{grid-template-columns:minmax(0,1fr) minmax(280px,320px);gap:48px;max-width:none;align-items:start}
+.contact-side p,.contact-side li{max-width:min(80ch,740px)}
+.contact-side .items-grid{grid-template-columns:1fr;gap:16px}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.points-grid{grid-template-columns:1fr}}
 .btn-primary,::selection{color:var(--on-accent)}
 
@@ -253,3 +268,20 @@ header.site a.skip-link{background:var(--accent);color:var(--ink)}
 }
 .tap-drop.is-dragging { background: color-mix(in srgb, var(--accent, currentColor) 10%, transparent); }
 .tap-result { margin: 0; font-variant-numeric: tabular-nums; }
+
+/* One reading measure and one vertical rhythm across the page (shared rules,
+   not page-local): headings balance, body copy gets a comfortable measure,
+   cards and steps read at 45–90 characters a line. */
+h1,h2,h3{text-wrap:balance}
+.lede,.section-lede{text-wrap:balance}
+p,li{text-wrap:pretty}
+.section h2,.doc h2{max-width:32ch}
+/* One measure for all reading text (QA: reading-rhythm 45-90 cpl), shared across every page */
+main p,main li{max-width:min(80ch,740px);text-wrap:pretty}
+main h1,main h2,main h3{max-width:32ch;text-wrap:balance}
+.steps{grid-template-columns:1fr;gap:16px}
+.steps li{max-width:min(80ch,740px)}
+.points-grid{grid-template-columns:1fr;gap:16px}
+@media(max-width:900px){
+  .points-grid{grid-template-columns:1fr}
+}

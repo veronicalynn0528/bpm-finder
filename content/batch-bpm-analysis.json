@@ -62,7 +62,7 @@
     {
       "id": "privacy",
       "title": "Your files stay on your machine",
-      "body": "Batch analysis changes how many tracks are processed, not where they are processed. Files are decoded and analyzed inside your browser and are never uploaded — the same is true in single-track use. There is no server queue, no upload wait, and no copy of your music anywhere but your own device. You can watch the network tab and confirm it."
+      "body": "Files are decoded and analyzed inside your browser and are never uploaded — the same is true in single-track use. There is no server queue, no upload wait, and no copy of your music anywhere but your own device. You can watch the network tab and confirm it."
     },
     {
       "id": "run-a-batch",

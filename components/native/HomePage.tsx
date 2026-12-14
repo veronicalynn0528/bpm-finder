@@ -55,6 +55,14 @@ export default function HomePage({ content, config }: { content: any; config: an
                 </div>
               ))}
             </div>
+            <figure className="table-fig">
+              <div className="demo-readout" role="img" aria-label="Example of a finished reading">
+                <span className="cell"><span className="num">124</span><span className="lbl">BPM</span></span>
+                <span className="cell"><span className="num">F minor</span><span className="lbl">Key</span></span>
+                <span className="cell"><span className="num">4A</span><span className="lbl">Camelot</span></span>
+              </div>
+              <figcaption>A finished reading looks like this — BPM, key and Camelot value, plus the half-time and double-time equivalents.</figcaption>
+            </figure>
           </section>
         )}
 
@@ -109,7 +117,7 @@ export default function HomePage({ content, config }: { content: any; config: an
           <p className="note start-note">
             Want to know how the number is measured, and when to double-check it? Read <a href="/accuracy/">BPM detection accuracy: how it works and when to double-check</a>.
           </p>
-          <div className="pipeline" aria-hidden="true">
+          <div className="pipeline">
             <span className="stage"><b>1</b>Drop in audio</span>
             <span className="stage"><b>2</b>Decoded in your browser</span>
             <span className="stage"><b>3</b>Beats and pitch analysed</span>

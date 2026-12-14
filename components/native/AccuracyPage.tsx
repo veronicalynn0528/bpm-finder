@@ -43,6 +43,21 @@ export default function AccuracyPage({ content, config }: { content: Record<stri
                   ))}
                 </div>
               )}
+              {s.id === "hard-cases" && (
+                <figure className="table-fig">
+                  <table>
+                    <caption>Where detection misreads — and what to do about it</caption>
+                    <thead>
+                      <tr><th scope="col">Material</th><th scope="col">Why it trips detection</th><th scope="col">What to do</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">Live recordings</th><td>When a band drifts there is no single tempo; a detected BPM is an average</td><td>Treat it as an average, not a grid</td></tr>
+                      <tr><th scope="row">Rubato &amp; tempo maps</th><td>Classical, jazz ballads and drum solos make the tempo deliberately unstable</td><td>Treat any reading as approximate</td></tr>
+                      <tr><th scope="row">Ambient &amp; sparse percussion</th><td>Autocorrelation may pick a different interval than the one you'd tap</td><td>Tap along before trusting the number</td></tr>
+                    </tbody>
+                  </table>
+                </figure>
+              )}
               {s.id === "verify" && <TapRecheck />}
             </section>
           ))}

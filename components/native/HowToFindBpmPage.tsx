@@ -41,6 +41,22 @@ export default function HowToFindBpmPage({ content, config }: { content: Record<
                   ))}
                 </div>
               )}
+              {s.id === "genre-ranges" && (
+                <figure className="table-fig">
+                  <table>
+                    <caption>Typical BPM by genre — broad ranges, not rules</caption>
+                    <thead>
+                      <tr><th scope="col">Genre</th><th scope="col">Typical BPM</th><th scope="col">Watch for</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">Hip-hop</th><td>60–100</td><td>Trap often reports at half its pulse (half-time feel)</td></tr>
+                      <tr><th scope="row">House &amp; techno</th><td>120–130</td><td>Four-on-the-floor — detection is usually unambiguous</td></tr>
+                      <tr><th scope="row">Drum &amp; bass</th><td>160–180</td><td>Famously reported at half (80–90)</td></tr>
+                      <tr><th scope="row">Pop &amp; rock</th><td>90–130</td><td>Wide and varied — tap along when it feels ambiguous</td></tr>
+                    </tbody>
+                  </table>
+                </figure>
+              )}
             </section>
           ))}
 

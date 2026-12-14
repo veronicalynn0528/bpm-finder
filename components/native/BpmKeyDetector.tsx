@@ -487,22 +487,24 @@ export default function BpmKeyDetector({ strings: t }: { strings: UiStrings }) {
           {fileName ? t.analyseAgain : t.analyseBtn}
         </button>
       </div>
-      <div className="readouts" aria-live="polite">
-        <div className={`readout${status === "result" ? " lit" : ""}`}>
+        {status === "result" && result && (
+        <div className="readouts" aria-live="polite">
+        <div className={`readout lit`}>
           <span className="label">{t.labelBpm}</span>
-          <span className="value">{bpm !== undefined ? `${Math.round(bpm)} BPM` : t.noValue}</span>
-          <span className="sub">{result ? formatMessage(t.subHalfDouble, { half: result.half, double: result.double }) : ""}</span>
+          <span className="value">{`${Math.round(bpm ?? 0)} BPM`}</span>
+          <span className="sub">{formatMessage(t.subHalfDouble, { half: result.half, double: result.double })}</span>
         </div>
-        <div className={`readout${status === "result" ? " lit" : ""}`}>
+        <div className={`readout lit`}>
           <span className="label">{t.labelKey}</span>
-          <span className="value">{result ? result.keyName : t.noValue}</span>
+          <span className="value">{result.keyName}</span>
         </div>
-        <div className={`readout${status === "result" ? " lit" : ""}`}>
+        <div className={`readout lit`}>
           <span className="label">{t.labelCamelot}</span>
-          <span className="value">{result ? camelot : t.noValue}</span>
-          <span className="sub">{result ? formatMessage(t.subMixes, camelotNeighboursParts(camelot)) : ""}</span>
+          <span className="value">{camelot}</span>
+          <span className="sub">{formatMessage(t.subMixes, camelotNeighboursParts(camelot))}</span>
         </div>
       </div>
+        )}
       {status === "working" && (
         <div className="progress-zone">
           <p className="progress-line" role="status">{stages[Math.min(stage, 2)]}</p>

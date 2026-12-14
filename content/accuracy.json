@@ -2,7 +2,7 @@
   "title": "BPM Detection Accuracy: How Accurate Is BPM Detection?",
   "description": "How BPM detection works, where it fails, and how to verify a reading. See our method, accuracy limits, and tap-along checks before trusting a tempo.",
   "h1": "BPM Detection Accuracy: How It Works and When to Double-Check",
-  "heroText": "A BPM number is an interpretation, not a measurement stamped into the audio. This page explains what our detector actually does in your browser, which kinds of music trip it up, and how to check a reading in a few seconds before you trust it.",
+  "heroText": "A BPM number is an interpretation, not a measurement stamped into the audio. Here is what our detector does in your browser, which music trips it up, and how to check a reading in seconds before you trust it.",
   "ctas": [
     {
       "label": "Try the free detection",
@@ -30,116 +30,106 @@
         },
         {
           "title": "One number, one interpretation",
-          "body": "A single BPM is the algorithm's best reading of one underlying pulse. In a track with an intro, drops and breakdowns, that one number is a summary — not a guarantee that every second of the file sits on it."
+          "body": "A single BPM is the algorithm's best reading of one underlying pulse — a summary, not a guarantee that every second of a track with intros, drops and breakdowns sits on it."
         }
       ]
     },
     {
       "id": "how-it-works",
       "title": "How this tool measures BPM",
-      "body": "The whole analysis runs locally in your browser: your file is decoded in place, never uploaded. After decoding, the algorithm detects beat intervals and applies autocorrelation — comparing the audio's rhythmic pattern against itself to find the interval that repeats most strongly. That interval converts to BPM.\n\nThe limits of the method are the limits of autocorrelation: it is very steady on material with a consistent pulse, and it can lock onto a multiple of the true tempo when the rhythm itself is ambiguous. That is why every reading ships with a half-time and double-time check you can use on the spot — see below.",
+      "body": "The whole analysis runs locally in your browser: your file is decoded in place, never uploaded. The algorithm detects beat intervals and applies autocorrelation — comparing the audio's rhythmic pattern against itself to find the interval that repeats most strongly — and converts it to BPM. Its limits are autocorrelation's: very steady on material with a consistent pulse, and it can lock onto a multiple of the true tempo when the rhythm is ambiguous — the check below covers that.",
       "items": [
         {
           "title": "Runs on your device",
-          "body": "Decoding and analysis both happen in the browser tab. Nothing leaves your machine, so the speed of your result depends on your device, and your files stay yours."
+          "body": "Decoding and analysis both happen in the browser tab — nothing leaves your machine, and your files stay yours."
         },
         {
           "title": "What the method is good at",
-          "body": "Consistent, percussive material — most produced music: house, techno, pop, hip-hop at steady tempos. Here a single reading is usually the tempo you'd count by ear."
+          "body": "Consistent, percussive material — most produced music. A single reading is usually the tempo you'd count by ear."
         }
       ]
     },
     {
       "id": "half-double",
       "title": "Half time and double time: why a reading can be off by exactly a factor of two",
-      "body": "Autocorrelation does not know what a beat is — it knows what repeats. It scores the audio against itself at every candidate interval, and the interval with the strongest repeat wins. The trouble is that rhythm is self-similar: a pattern that repeats every one beat also repeats, just as strongly, every two beats and every four. When the two-beat lag scores marginally higher than the one-beat lag, the detector reports half time double time BPM pairs of the same pulse — a reading of 70 for a track you count at 140, or 128 for one you count at 64. This is the single largest source of disagreement between BPM detection accuracy and your own ears, and it is why every reading here ships with its half-time and double-time equivalents attached.",
+      "body": "Autocorrelation does not know what a beat is — it knows what repeats. A pattern that repeats every beat also repeats, just as strongly, every two and every four beats; when a longer lag scores marginally higher, the detector reports the same pulse at half or double.",
       "items": [
         {
-          "title": "Where the factor of two comes from",
-          "body": "The algorithm locks onto the strongest repeating interval, not the beat a human counts. Backbeats, two-step patterns and half-time drum grooves make the two-beat or four-beat lag the strongest one, so the reading lands at half of what you tap — or, on sparse material, at double. Neither value is a bug; both describe the same pulse at different resolutions."
-        },
-        {
-          "title": "Which half time or double time BPM is right?",
-          "body": "Both are right about the pulse and only one is right about your workflow. Pick the value that matches how you count the beat, how your DAW grid snaps, or how your DJ software phrases — a 140 detector reading can be worked as 70; a 64 reading can be worked as 128. The number is yours to choose; the ratio between them is fixed."
-        },
-        {
-          "title": "Settle it in seconds",
-          "body": "Tap along with the track and compare your tap rate to the detected number. If your tap feels twice as fast or twice as slow, you are hearing the tempo at half or double the detected value — use the three-step verdict below to decide which reading you keep."
+          "title": "70 or 140 — the same pulse",
+          "body": "A track you count at 140 can report as 70; one you count at 64, as 128. It is the largest source of disagreement between a reading and your ears, and both equivalents are attached to every reading here. Which value is right depends only on your workflow — pick the one that matches how your DAW grid snaps or your DJ software phrases; the ratio between them is fixed."
         }
       ]
     },
     {
       "id": "verify",
       "title": "Three steps to a verdict: tap along, count bars, listen to the kick drum",
-      "body": "The fastest check needs no music theory, and it takes less time than re-running the analysis. Work through the three steps in order and the half-or-double question answers itself.",
+      "body": "No music theory needed — and it takes less time than re-running the analysis.",
       "items": [
         {
           "title": "1. Tap along",
-          "body": "Play the track and tap a steady pulse in time with what you count as the beat, then compare your tapping rate to the detected number. If they agree, the reading is right. Use the tap pad below to time your taps without guessing — or, with no file to hand, tap the tempo directly on the [Tap BPM page](/tap-bpm/). No track playing at all? Start from [how to find the BPM of a song](/how-to-find-the-bpm-of-a-song/) — the three ways to get a tempo, step by step."
+          "body": "Tap a steady pulse with the beat and compare your rate to the detected number — use the tap pad below, or the [Tap BPM page](/tap-bpm/)."
         },
         {
           "title": "2. Count bars",
-          "body": "Count 8 or 16 bars over a known stretch of the track and time it: bars × 4 beats ÷ seconds = BPM. A bar is four beats no matter how the detector grouped the pulses, so this arithmetic settles the factor of two directly — if 16 bars take 27.4 seconds, the tempo is 140, not 70."
+          "body": "Count 8 or 16 bars over a timed stretch: bars × 4 beats ÷ seconds = BPM. A bar is four beats however the detector grouped the pulses — 16 bars in 27.4 seconds means 140, not 70."
         },
         {
           "title": "3. Listen to the kick drum",
-          "body": "The kick drum marks the beat people move to. If the detected BPM puts the kick on every other count, the detector read the groove at double; if the kick lands twice per counted beat, it read half. Match your grid to the kick, not to the bigger or smaller number."
+          "body": "The kick drum marks the beat people move to. If the detected BPM puts the kick on every other count, the detector read the groove at double; if it lands twice per counted beat, at half."
         }
       ]
     },
     {
       "id": "hard-cases",
       "title": "When detection misreads: an honest list",
-      "body": "BPM detection accuracy depends on the material as much as on the method. No detector reads every recording equally well, and this one is no exception. Expect extra care — and a tap check before you trust the number — with:",
+      "body": "Accuracy depends on the material as much as on the method. Expect extra care — and a tap check before you trust the number — with:",
       "items": [
         {
           "title": "Live recordings",
-          "body": "When a band drifts — pushing the chorus, laying back on the bridge — there is no single tempo to find. A detected BPM is an average, useful as a starting point and not as a grid."
+          "body": "When a band drifts there is no single tempo to find. A detected BPM is an average, useful as a starting point and not as a grid."
         },
         {
-          "title": "Classical with expressive timing",
-          "body": "Rubato, accelerando and ritardando mean the tempo is deliberately unstable. Treat any reading as approximate by nature."
+          "title": "Rubato and tempo maps",
+          "body": "Classical performances, jazz ballads and live drum solos make the tempo deliberately unstable; treat any reading as approximate."
         },
         {
-          "title": "Ambient with weak beats",
-          "body": "If the pulse is barely there, autocorrelation has little repeating pattern to lock onto. Readings on ambient pads and drones are the least trustworthy on this site."
-        },
-        {
-          "title": "Sparse percussion",
-          "body": "A lone shaker or a rim click every few beats can leave gaps long enough for the algorithm to pick a different interval than the one you'd tap — often a factor of two away from it."
-        },
-        {
-          "title": "Half-time grooves and two-step patterns",
-          "body": "The rhythms in the section above: anything that repeats more strongly over two beats than one invites a half-time reading. It is a misread only if you wanted the other resolution — verify which one you count before you commit it to a grid."
+          "title": "Ambient or sparsely percussive material",
+          "body": "If the pulse is barely there — ambient pads and drones, or a lone shaker every few beats — autocorrelation has little repeating pattern to lock onto, and may pick a different interval than the one you'd tap."
         }
       ]
     },
     {
       "id": "expectations",
       "title": "What to expect from browser detection",
-      "body": "We state expectations honestly instead of quoting benchmark figures: on produced music with a clear, steady beat, a local reading is normally the number you would count by ear, and it is the same kind of result any analyzer of this method family gives. What differs is the pipeline — no upload, no queue — not the mathematics.\n\nIf your work demands a tempo certified against a studio reference — a click track printed during the session, or a tempo map exported from the DAW — that is the ground truth, and no automated detector replaces it. For everything else, detect here, tap to confirm, and use the half/double check to pick the value that fits your workflow. Planning a whole playlist at once? See the [batch bpm analysis](/batch-bpm-analysis/) guide."
+      "body": "On produced music with a clear, steady beat, a local reading is normally the number you would count by ear — what differs from any analyzer of this method family is the pipeline (no upload, no queue), not the mathematics. Want the full ear-counting method behind that number? It is written up step by step in [how to find the BPM of a song](/how-to-find-the-bpm-of-a-song/).",
+      "items": [
+        {
+          "title": "When you need a certified tempo",
+          "body": "A click track printed during the session or a DAW tempo map is the ground truth; no automated detector replaces it."
+        },
+        {
+          "title": "Everything else",
+          "body": "Detect here and confirm with the steps above — most steady-tempo tracks need no more. Planning a whole playlist at once? See the [batch bpm analysis](/batch-bpm-analysis/) guide."
+        }
+      ]
     }
   ],
   "faq": [
     {
       "question": "Why do two tools show different BPMs for the same track?",
-      "answer": "They may be reporting different interpretations of the same pulse — one at half time, one at double time — or they analyse a different excerpt of the file and lock onto a different interval. Neither number is wrong so much as both are readings; tap along and pick the one you count."
-    },
-    {
-      "question": "Why do half-time and double-time readings appear?",
-      "answer": "Because rhythm at one tempo is also rhythm at half and double that tempo: a 140 pattern is felt by many people as 70. The detector reports the interval it finds strongest; the half and double values are the same interval halved and doubled, shown so you can choose the reading that matches your counting."
+      "answer": "They may report different interpretations of the same pulse — one at half time, one at double time — or analyse a different excerpt and lock onto a different interval. Neither number is wrong; tap along and pick the one you count."
     },
     {
       "question": "How accurate are BPM detectors?",
-      "answer": "On produced music with a steady beat, a good detector lands within a fraction of a BPM of the tempo you would count by ear, and the honest risk is not precision but resolution — a half-time or double-time reading of the same pulse. On live, classical, ambient or sparsely percussive material any detector's reading is an approximation, so run a tap-along check before you trust it."
+      "answer": "On produced music with a steady beat, a good detector lands within a fraction of a BPM of what you would count by ear; the honest risk is not precision but resolution — a half-time or double-time reading of the same pulse. On live, classical, ambient or sparsely percussive material, treat any reading as approximate and run a tap-along check first."
     },
     {
       "question": "How can I run a BPM accuracy test myself?",
-      "answer": "The three-step verdict above is the test: tap along and compare your rate to the reading, count bars over a timed stretch and do the arithmetic, and check which count the kick drum supports. You can do all three against this site's own detector with the tap pad and drop-in re-check below — no upload, no account, and it costs nothing."
+      "answer": "The three-step verdict above is the test — tap along and compare your rate to the reading, count bars over a timed stretch, and check which count the kick drum supports. Run all three against this site's own detector with the tap pad and drop-in re-check below."
     },
     {
       "question": "When is a detected BPM trustworthy enough to use?",
-      "answer": "When the track has a steady beat, the detection covered a substantial part of the audio, and your tap-along check agrees with the number. If the material is a live recording, classical, ambient or sparsely percussive, treat the reading as a starting point and confirm it by tapping."
+      "answer": "When the track has a steady beat, the detection covered a substantial part of the audio, and your tap-along check agrees with the number. Otherwise, treat the reading as a starting point."
     }
   ]
 }

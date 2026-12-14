@@ -3,11 +3,21 @@
   "description": "Three ways to find any song's BPM: automatic detection, tap tempo and manual beat counting — with genre tempo ranges and how to verify half or double time.",
   "h1": "How to Find the BPM of a Song",
   "heroText": "BPM — beats per minute — is the speed of a song's pulse: how many beats pass in one minute. DJs need it to beatmatch, producers need it to set their DAW grid, and video editors need it to cut on the beat. If a track doesn't come labelled, you can find its tempo in seconds: run it through an automatic detector, tap along to the beat, or count beats by hand. This page walks through all three, and shows you how to sanity-check the result.",
-  "ctas": [
+  "toolEntry": [
     {
-      "label": "Find a BPM now",
+      "label": "Automatic detection",
       "href": "/",
-      "primary": true
+      "text": "Drop a file in on the homepage — the reading appears in seconds, locally."
+    },
+    {
+      "label": "Tap counter",
+      "href": "/tap-bpm/",
+      "text": "Tap along on the Tap BPM page and read the averaged tempo."
+    },
+    {
+      "label": "Ear-check tool",
+      "href": "/accuracy/",
+      "text": "Verify a reading before you commit a grid to it."
     }
   ],
   "sections": [
@@ -85,9 +95,9 @@
       ]
     },
     {
-      "id": "when-to-trust",
-      "title": "When to trust automatic detection — and when to verify",
-      "body": "Automatic detection is trustworthy on produced music with a clear, steady beat: house, techno, pop, hip-hop at consistent tempos. On that material a local reading is normally the number you'd count by ear, and you can take it straight to your DJ software or DAW grid.\n\nVerify before you commit a grid when: the reading falls far outside the genre range above; the track is a live recording, classical, ambient, or built on half-time grooves; or the number feels wrong against your tapping. Every reading on this site ships with its half-time and double-time equivalents, and the method behind it is documented openly on the [accuracy page](/accuracy/) — so you always know what you're trusting."
+      "id": "verify",
+      "title": "Verify a reading by ear",
+      "body": "Whichever method you used, it ends at the same reading — hear it before you commit a grid to it. The [accuracy page](/accuracy/) has the review tool and the short checklist: tap against the number, compare with the genre range above, and give live, ambient or half-time material a second listen. The fastest check takes under a minute."
     },
     {
       "id": "get-started",

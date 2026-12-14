@@ -14,7 +14,7 @@ export default function HowToFindBpmPage({ content, config }: { content: Record<
   const c = content as {
     h1: string;
     heroText: string;
-    ctas?: { label: string; href: string; primary?: boolean }[];
+    toolEntry?: { label: string; href: string; text: string }[];
     sections?: Section[];
   };
   const sections = c.sections ?? [];
@@ -61,21 +61,15 @@ export default function HowToFindBpmPage({ content, config }: { content: Record<
           ))}
 
           <section id="try" aria-labelledby="try-title" className="doc-body">
-            <div className="start">
-              <h2 id="try-title">Hear it for yourself</h2>
-              <div className="start-ctas">
-                {(c.ctas ?? []).map((cta) => (
-                  <a key={cta.label} href={cta.href} className={cta.primary ? "btn-primary" : "btn-quiet"}>
-                    {cta.label}
-                  </a>
-                ))}
-              </div>
+            <h2 id="try-title">Try the tools</h2>
+            <div className="points-grid">
+              {(c.toolEntry ?? []).map((t) => (
+                <div className="point-card" key={t.label}>
+                  <h3><Link href={t.href}>{t.label}</Link></h3>
+                  <p><Copy text={t.text} /></p>
+                </div>
+              ))}
             </div>
-            <p className="note start-note">
-              Every method on this page ends at the same reading — verify it the way the{" "}
-              <Link href="/accuracy/">accuracy page</Link> describes before you commit a grid to it. No file to hand?{" "}
-              <Link href="/tap-bpm/">Tap the tempo on the Tap BPM page</Link> instead.
-            </p>
           </section>
         </div>
       </main>

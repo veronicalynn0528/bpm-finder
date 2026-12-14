@@ -146,7 +146,7 @@
     },
     {
       "question": "Can I analyse a whole playlist?",
-      "answer": "Not on the free tier, which handles one file at a time. The Pro plan takes batches of up to 200 files in one run and exports everything — BPM, key and Camelot value — as CSV you can drop into your DJ software. See the pricing page for the details."
+      "answer": "Not on the free tier, which handles one file at a time. The Pro plan takes batches of up to 200 files in one run and exports everything — BPM, key and Camelot value — as CSV you can drop into your DJ software. See the pricing page for the details, and read the [batch bpm analysis](/batch-bpm-analysis/) guide for how batch runs work."
     },
     {
       "question": "Which formats can I drop in?",

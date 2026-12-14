@@ -8,6 +8,14 @@
       "label": "Find a BPM now",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "Tap the tempo",
+      "href": "/tap-bpm/"
+    },
+    {
+      "label": "Verify a reading",
+      "href": "/accuracy/#verify"
     }
   ],
   "sections": [

@@ -63,19 +63,17 @@ export default function HowToFindBpmPage({ content, config }: { content: Record<
           <section id="try" aria-labelledby="try-title" className="doc-body">
             <div className="start">
               <h2 id="try-title">Hear it for yourself</h2>
+              <p className="note start-note">
+                <Copy text="To check a reading by ear, use the verification tool on the [accuracy page](/accuracy/#verify) — it walks the same check this page describes." />
+              </p>
               <div className="start-ctas">
                 {(c.ctas ?? []).map((cta) => (
                   <a key={cta.label} href={cta.href} className={cta.primary ? "btn-primary" : "btn-quiet"}>
-                    {cta.label}
+                  {cta.label}
                   </a>
                 ))}
               </div>
             </div>
-            <p className="note start-note">
-              Every method on this page ends at the same reading — verify it the way the{" "}
-              <Link href="/accuracy/">accuracy page</Link> describes before you commit a grid to it. No file to hand?{" "}
-              <Link href="/tap-bpm/">Tap the tempo on the Tap BPM page</Link> instead.
-            </p>
           </section>
         </div>
       </main>

@@ -10,15 +10,50 @@
       "primary": true
     }
   ],
+  "tryText": "Batch detection on this site: the same engine as the homepage, reading many tracks in one run, a number for each one, and CSV export of the results (in Pro).",
   "sections": [
     {
-      "id": "what-it-is",
-      "title": "What batch BPM analysis is — and who it's for",
-      "body": "Batch analysis answers one question many times over: instead of loading a track, reading its BPM, and repeating, you hand the tool a batch — a pasted list or several audio files — and receive a tempo for each one in a single run.\n\nIt earns its keep wherever the same task repeats across many tracks:",
+      "id": "batch-entry",
+      "title": "Getting a batch in: paste a list or load multiple files",
+      "body": "A batch starts one of two ways, whichever the tracks are in front of you as:\n\n- **A pasted list** — copy your playlist from your DJ software, a spreadsheet, or a text file, and paste it in. Each line becomes one batch entry.\n- **Multiple files** — select several audio files at once (or drop a folder's worth onto the detector), and each file becomes one batch entry.\n\nEither way you end up with the same thing: a queue of tracks the engine works through in order, with a result slot waiting for each one."
+    },
+    {
+      "id": "run-a-batch",
+      "title": "One run, many tracks: the steps and the progress view",
+      "body": "A batch run moves through four stages, and the progress view shows where it is the whole time:",
+      "items": [
+        {
+          "title": "1. Queue",
+          "body": "The list or files land in the batch queue, each entry with its own result slot beside it."
+        },
+        {
+          "title": "2. Analyze, one by one",
+          "body": "The same engine as the homepage works through the queue in order. Every file is decoded and analyzed locally in your own browser tab — nothing is uploaded, and you can watch the network tab to confirm it."
+        },
+        {
+          "title": "3. Results fill in live",
+          "body": "Each track's BPM appears in its row the moment it is known — you never wait for the whole batch to read the first answer."
+        },
+        {
+          "title": "4. Review and export",
+          "body": "When the queue empties, the full per-track table is ready to sort, copy, or export as CSV."
+        }
+      ]
+    },
+    {
+      "id": "example-playlist",
+      "title": "A worked example: per-track BPM table for a 12-song playlist",
+      "body": "Here is what a finished batch looks like — an illustrative 12-song warm-up set, one row per track, each with its detected tempo and the half-time and double-time equivalents shown alongside every reading:",
+      "table": "playlist"
+    },
+    {
+      "id": "organize-by-use",
+      "title": "Organizing the results by use: DJs, producers, editors",
+      "body": "The same table serves three different jobs, depending on what you sort it by:",
       "items": [
         {
           "title": "DJs preparing a set",
-          "body": "Sort an entire playlist by tempo before you build the set, instead of beatmatching blind or checking tracks mid-session."
+          "body": "Sort the table by BPM before you build the set, so tempo-compatible transitions are planned rather than improvised — no beatmatching blind or checking tracks mid-session."
         },
         {
           "title": "Producers organizing sample folders",
@@ -31,57 +66,25 @@
       ]
     },
     {
-      "id": "how-it-works-here",
-      "title": "How batch analysis works on this site",
-      "body": "Batch mode uses the same detection engine as the single-track tool — nothing about the analysis changes when many tracks run together. Each file is still decoded and analyzed locally in your own browser tab; the batch simply moves through them one after another while you watch the results fill in.\n\nBatch detection, together with CSV export of the results, is part of the Pro plan. See the [pricing page](/pricing/) for what the plan includes."
+      "id": "csv-export",
+      "title": "CSV export and what each column means",
+      "body": "When the batch finishes, export the results as a CSV: one row per track, ready to drop into a spreadsheet or any tool that reads tempo metadata. The columns are:",
+      "table": "columns"
     },
     {
       "id": "accuracy",
-      "title": "How accurate the readings are",
+      "title": "How accurate batch readings are — and how to double-check one",
       "body": "Every reading in a batch comes from the same method as a single-track reading: the audio is compared against itself to find the strongest repeating beat interval. That means the strengths and the weak spots carry over too — clean, steady percussion reads reliably, while ambient pads, live recordings and sparse grooves deserve a second listen.\n\nHow the method works, its limits per material, and how to verify a reading before you trust it are covered in full on [our accuracy page](/accuracy/) — the same guidance applies to every track in a batch. New to tempo detection altogether? Start with [how to find the BPM of a song](/how-to-find-the-bpm-of-a-song/), which walks through the three methods one step at a time."
-    },
-    {
-      "id": "export",
-      "title": "Exporting and organizing the results",
-      "body": "When the batch finishes, export the results as a CSV: one row per track with its detected BPM, ready to drop into a spreadsheet or any tool that reads tempo metadata. From there the results slot straight into real workflows:",
-      "items": [
-        {
-          "title": "DJ sets",
-          "body": "Sort the CSV by BPM to plan harmonic and tempo-compatible transitions, then import the playlist into your DJ software with tempos already known."
-        },
-        {
-          "title": "Production folders",
-          "body": "Rename or tag sample packs with their detected tempos so a 90 BPM loop never hides in a 140 BPM folder again."
-        },
-        {
-          "title": "Video edit prep",
-          "body": "Keep a CSV of your licensed music library with BPMs attached, and pick a track for the cut without auditioning each one."
-        }
-      ]
-    },
-    {
-      "id": "privacy",
-      "title": "Your files stay on your machine",
-      "body": "Files are decoded and analyzed inside your browser and are never uploaded — the same is true in single-track use. There is no server queue, no upload wait, and no copy of your music anywhere but your own device. You can watch the network tab and confirm it."
-    },
-    {
-      "id": "run-a-batch",
-      "title": "Running your first batch",
-      "body": "Start at [the main BPM finder](/): drop in a single track for a free local reading, or step up to batch mode on the Pro plan to process a whole playlist and export the results as CSV. Either way, the analysis happens in your browser and the tempo is in your hands in seconds."
     }
   ],
   "faq": [
     {
-      "question": "Do I need the Pro plan to analyze a single track?",
-      "answer": "No — single-track detection is free and runs in your browser with no account. Pro adds batch detection and CSV export."
+      "question": "Do batch readings differ from single-track readings?",
+      "answer": "No — batch and single-track use the same detection engine on the same audio, so a track reads the same number either way. The batch only changes how many tracks run before you see the table."
     },
     {
       "question": "What file types can I batch?",
-      "answer": "The common audio formats are supported; how detection performs on each kind of material is described in detail on [our accuracy page](/accuracy/) rather than summarized here."
-    },
-    {
-      "question": "Can a batch reading be wrong by half or double the tempo?",
-      "answer": "It can, on rhythmically ambiguous material — the same factor-of-two behavior single-track detection has. Each result includes its half-time and double-time equivalents so you can pick the resolution your workflow counts in."
+      "answer": "Batch runs decode files with the same browser decoder as the single-file tool, so a batch takes exactly what the [homepage detector accepts](/) — the formats are listed with its FAQ."
     }
   ]
 }

@@ -7,12 +7,14 @@ type Section = {
   title: string;
   body: string;
   items?: Item[];
+  table?: string;
 };
 
 export default function BatchBpmAnalysisPage({ content, config }: { content: Record<string, unknown>; config: Record<string, unknown> }) {
   const c = content as {
     h1: string;
     heroText: string;
+    tryText?: string;
     ctas?: { label: string; href: string; primary?: boolean }[];
     sections?: Section[];
     faq?: { question: string; answer: string }[];
@@ -41,6 +43,47 @@ export default function BatchBpmAnalysisPage({ content, config }: { content: Rec
                   ))}
                 </div>
               )}
+              {s.table === "playlist" && (
+                <figure className="table-fig">
+                  <table>
+                    <caption>An illustrative 12-song warm-up set as a finished batch shows it</caption>
+                    <thead>
+                      <tr><th scope="col">Track</th><th scope="col">BPM</th><th scope="col">Half</th><th scope="col">Double</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">Night Drive (Intro)</th><td>98</td><td>49</td><td>196</td></tr>
+                      <tr><th scope="row">Glass Houses</th><td>124</td><td>62</td><td>248</td></tr>
+                      <tr><th scope="row">Paper Lanterns</th><td>126</td><td>63</td><td>252</td></tr>
+                      <tr><th scope="row">Slow Tide</th><td>92</td><td>46</td><td>184</td></tr>
+                      <tr><th scope="row">Basementtenant</th><td>128</td><td>64</td><td>256</td></tr>
+                      <tr><th scope="row">Copper Line</th><td>122</td><td>61</td><td>244</td></tr>
+                      <tr><th scope="row">Midnight Transit</th><td>174</td><td>87</td><td>348</td></tr>
+                      <tr><th scope="row">Static Bloom</th><td>110</td><td>55</td><td>220</td></tr>
+                      <tr><th scope="row">Harbor Lights</th><td>104</td><td>52</td><td>208</td></tr>
+                      <tr><th scope="row">Kettle Drum</th><td>140</td><td>70</td><td>280</td></tr>
+                      <tr><th scope="row">Rewind Season</th><td>118</td><td>59</td><td>236</td></tr>
+                      <tr><th scope="row">Last Train Out</th><td>96</td><td>48</td><td>192</td></tr>
+                    </tbody>
+                  </table>
+                </figure>
+              )}
+              {s.table === "columns" && (
+                <figure className="table-fig">
+                  <table>
+                    <caption>CSV columns, one row per track</caption>
+                    <thead>
+                      <tr><th scope="col">Column</th><th scope="col">What it holds</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">file</th><td>The track's file name or pasted-list line, as it entered the queue</td></tr>
+                      <tr><th scope="row">bpm</th><td>The detected tempo — the number the engine is most confident in</td></tr>
+                      <tr><th scope="row">bpm_half</th><td>The same pulse read at half speed, for half-time grooves</td></tr>
+                      <tr><th scope="row">bpm_double</th><td>The same pulse read at double speed</td></tr>
+                      <tr><th scope="row">confidence</th><td>How strongly the beat repeated — low values deserve a listen</td></tr>
+                    </tbody>
+                  </table>
+                </figure>
+              )}
             </section>
           ))}
 
@@ -58,7 +101,8 @@ export default function BatchBpmAnalysisPage({ content, config }: { content: Rec
 
           <section id="try" aria-labelledby="try-title" className="doc-body">
             <div className="start">
-              <h2 id="try-title">Find your first BPM</h2>
+              <h2 id="try-title">Batch detection on this site</h2>
+              {c.tryText && <p className="note start-note"><Copy text={c.tryText} /></p>}
               <div className="start-ctas">
                 {(c.ctas ?? []).map((cta) => (
                   <a key={cta.label} href={cta.href} className={cta.primary ? "btn-primary" : "btn-quiet"}>

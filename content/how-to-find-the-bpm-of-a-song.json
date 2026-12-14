@@ -1,0 +1,99 @@
+{
+  "title": "How to Find the BPM of a Song (3 Easy Methods)",
+  "description": "Three ways to find any song's BPM: automatic detection, tap tempo and manual beat counting — with genre tempo ranges and how to verify half or double time.",
+  "h1": "How to Find the BPM of a Song",
+  "heroText": "BPM — beats per minute — is the speed of a song's pulse: how many beats pass in one minute. DJs need it to beatmatch, producers need it to set their DAW grid, and video editors need it to cut on the beat. If a track doesn't come labelled, you can find its tempo in seconds: run it through an automatic detector, tap along to the beat, or count beats by hand. This page walks through all three, and shows you how to sanity-check the result.",
+  "ctas": [
+    {
+      "label": "Find a BPM now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "method-1-automatic-detection",
+      "title": "Method 1: Automatic detection",
+      "body": "The fastest way to find a song's BPM is to let an analyzer listen to it. Drop your audio file into the [BPM Finder on the homepage](/) and the reading appears within seconds — the analysis runs locally in your browser, so nothing is uploaded anywhere and there is no queue to wait in.\n\nThis is the method to reach for whenever you have the file on hand. It gives you a number you can immediately cross-check by ear, and on music with a steady, produced beat the reading is usually exactly what you'd count yourself.",
+      "items": [
+        {
+          "title": "Best for",
+          "body": "Any audio file you can open on your device — MP3, WAV and other common formats. Instant results, no upload, no account."
+        },
+        {
+          "title": "How to do it",
+          "body": "Open the homepage, drag the file onto the detector, and read the result. Each reading also shows its half-time and double-time equivalents, which matter more than people expect — see the half/double section below."
+        }
+      ]
+    },
+    {
+      "id": "method-2-tap-tempo",
+      "title": "Method 2: Tap tempo",
+      "body": "If you're listening to music that isn't a file on your device — a vinyl cut, a stream, a song playing in a room — tap along instead. Play the track, tap a key or pad in time with the beat you naturally count, and the tool averages your taps into a BPM reading. The steadier your tapping, the steadier the number.\n\nTap tempo is also the quickest way to verify an automatic reading: tap the same track and see whether your rate agrees with the detected value. Use the built-in counter on the [Tap BPM page](/tap-bpm/).",
+      "items": [
+        {
+          "title": "Best for",
+          "body": "Music with no local file, and double-checking any detector result in a few seconds."
+        },
+        {
+          "title": "How to do it",
+          "body": "Start the track, tap along with the beat for at least eight or sixteen beats, then read the averaged tempo. If your taps feel twice as fast or slow as the number in question, you're hearing the half/double situation below."
+        }
+      ]
+    },
+    {
+      "id": "method-3-manual-counting",
+      "title": "Method 3: Manual beat counting",
+      "body": "No tool at all works too. Count the beats as you listen, for a fixed stretch of time, then scale up to a full minute: count for 15 seconds and multiply by 4, or count for 30 seconds and multiply by 2. Counting 30 seconds is the safer choice — a beat you miscount costs half as much in the final number.\n\nThe trade-off is effort, but manual counting teaches you to hear the beat, and it settles arguments that tools can't: it's you, deciding what counts as the beat.",
+      "items": [
+        {
+          "title": "Count for 15 seconds",
+          "body": "Fast and good for a rough check — multiply the count by 4. One miscounted beat shifts the answer by 4 BPM."
+        },
+        {
+          "title": "Count for 30 seconds",
+          "body": "Slower but steadier — multiply the count by 2. Prefer this when you need the number for a grid or a beatmatch."
+        }
+      ]
+    },
+    {
+      "id": "half-double-time",
+      "title": "Half time and double time: checking the result",
+      "body": "Sometimes a detector returns exactly half or double the tempo you hear — 70 for a track you'd count at 140, or 128 for one you'd count at 64. That's not a bug: rhythm repeats just as strongly every two beats as every one, and on half-time grooves, sparse percussion or two-step patterns the algorithm can lock onto the wider interval. Both numbers describe the same pulse; only one matches how you count.\n\nSanity-check any reading in under a minute: tap along to the beat (Method 2) and compare your rate to the number. If your taps are twice as fast, the detector read half time — double it. If they're twice as slow, it read double time — halve it. When in doubt, listen to the kick drum: the beat people move to is the beat your grid should follow. Our [accuracy page](/accuracy/) explains exactly why this happens and how the detection method behaves."
+    },
+    {
+      "id": "genre-ranges",
+      "title": "Typical BPM by genre",
+      "body": "A genre's usual range is the quickest sanity check of all — if your reading lands far outside it, suspect a half or double. These are broad ranges for common styles, not rules:",
+      "items": [
+        {
+          "title": "Hip-hop: roughly 60–100 BPM",
+          "body": "Boombap sits toward the lower end; trap often counts at the higher end but is frequently reported at half its pulse because of the half-time feel."
+        },
+        {
+          "title": "House and techno: roughly 120–130 BPM",
+          "body": "Four-on-the-floor kicks mark every beat clearly, so detection on this material is usually unambiguous — one of the easiest cases there is."
+        },
+        {
+          "title": "Drum and bass: roughly 160–180 BPM",
+          "body": "Famously reported at half (80–90) by detectors, because the breakbeat repeats more strongly over two beats. Both readings describe the same groove."
+        },
+        {
+          "title": "Pop and rock: roughly 90–130 BPM",
+          "body": "Wide and varied. When the reading feels ambiguous, tap along and let your own count decide."
+        }
+      ]
+    },
+    {
+      "id": "when-to-trust",
+      "title": "When to trust automatic detection — and when to verify",
+      "body": "Automatic detection is trustworthy on produced music with a clear, steady beat: house, techno, pop, hip-hop at consistent tempos. On that material a local reading is normally the number you'd count by ear, and you can take it straight to your DJ software or DAW grid.\n\nVerify before you commit a grid when: the reading falls far outside the genre range above; the track is a live recording, classical, ambient, or built on half-time grooves; or the number feels wrong against your tapping. Every reading on this site ships with its half-time and double-time equivalents, and the method behind it is documented openly on the [accuracy page](/accuracy/) — so you always know what you're trusting."
+    },
+    {
+      "id": "get-started",
+      "title": "Find your track's BPM now",
+      "body": "The free, browser-based finder on the [homepage](/) detects BPM — and key — the moment you drop a file in. It runs locally, so there's nothing to upload and no ads in the way.\n\nWorking through a whole playlist? Rather than one file at a time, batch analysis processes an entire set in one pass — see the [batch BPM analysis page](/batch-bpm-analysis/)."
+    }
+  ],
+  "faq": []
+}

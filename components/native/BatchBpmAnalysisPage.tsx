@@ -68,6 +68,9 @@ export default function BatchBpmAnalysisPage({ content, config }: { content: Rec
               </div>
             </div>
           </section>
+          <p className="note">
+            Working through single tracks one at a time? Read <a href="/how-to-find-the-bpm-of-a-song/">how to find the BPM of a song</a> — the three methods, step by step.
+          </p>
         </div>
       </main>
       <SiteFooter config={config as never} />

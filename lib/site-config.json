@@ -243,6 +243,17 @@
       "navLabel": "Tap BPM",
       "lastModified": "2026-12-13",
       "canonical": "/tap-bpm/"
+    },
+    {
+      "path": "/how-to-find-the-bpm-of-a-song/",
+      "contentKey": "how-to-find-the-bpm-of-a-song",
+      "role": "guide",
+      "title": "How to Find the BPM of a Song (3 Easy Methods)",
+      "description": "Three ways to find any song's BPM: automatic detection, tap tempo and manual beat counting — with genre tempo ranges and how to verify half or double time.",
+      "index": true,
+      "navLabel": "Find a song's BPM",
+      "lastModified": "2026-12-14",
+      "canonical": "/how-to-find-the-bpm-of-a-song/"
     }
   ],
   "nav": [
@@ -265,6 +276,10 @@
     {
       "label": "Batch BPM analysis",
       "href": "/batch-bpm-analysis/"
+    },
+    {
+      "label": "Find a song's BPM",
+      "href": "/how-to-find-the-bpm-of-a-song/"
     }
   ],
   "navGroups": [],

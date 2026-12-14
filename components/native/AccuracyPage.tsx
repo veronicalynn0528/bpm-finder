@@ -72,7 +72,8 @@ export default function AccuracyPage({ content, config }: { content: Record<stri
             </div>
             <p className="note start-note">
               Detect a BPM free, no sign-up, in your browser — then use the three-step verdict above to confirm the reading before you trust it. No file to hand?{" "}
-              <Link href="/tap-bpm/">Tap the tempo on the Tap BPM page</Link> instead.
+              <Link href="/tap-bpm/">Tap the tempo on the Tap BPM page</Link> instead. No file and no track playing?{" "}
+              <Link href="/how-to-find-the-bpm-of-a-song/">Learn how to find the BPM of a song</Link> — all three methods, step by step.
             </p>
           </section>
         </div>

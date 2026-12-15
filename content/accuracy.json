@@ -54,7 +54,7 @@
     {
       "id": "verify",
       "title": "Three steps to a verdict: tap along, count bars, listen to the kick drum",
-      "body": "No music theory needed — and it takes less time than re-running the analysis.",
+      "body": "No music theory needed — and it takes less time than re-running the analysis. Run all three and bpm detection accuracy stops being a claim you take on trust.",
       "items": [
         {
           "title": "1. Tap along",

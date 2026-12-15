@@ -46,7 +46,19 @@ export default function HomePage({ content, config }: { content: any; config: an
         {tool && (
           <section className="section wrap" id="what-you-get">
             <h2>{tool.title}</h2>
-            <p className="section-lede"><Copy text={tool.body} /></p>
+            <div className="two">
+              <div>
+                <p className="section-lede"><Copy text={tool.body} /></p>
+              </div>
+              <figure className="table-fig">
+                <div className="demo-readout" role="img" aria-label="Example of a finished reading">
+                  <span className="cell"><span className="num">124</span><span className="lbl">BPM</span></span>
+                  <span className="cell"><span className="num">F minor</span><span className="lbl">Key</span></span>
+                  <span className="cell"><span className="num">4A</span><span className="lbl">Camelot</span></span>
+                </div>
+                <figcaption>A finished reading looks like this — BPM, key and Camelot value, plus the half-time and double-time equivalents.</figcaption>
+              </figure>
+            </div>
             <div className="points-grid">
               {(tool.items ?? []).map((it) => (
                 <div className="point-card" key={it.title}>
@@ -55,14 +67,6 @@ export default function HomePage({ content, config }: { content: any; config: an
                 </div>
               ))}
             </div>
-            <figure className="table-fig">
-              <div className="demo-readout" role="img" aria-label="Example of a finished reading">
-                <span className="cell"><span className="num">124</span><span className="lbl">BPM</span></span>
-                <span className="cell"><span className="num">F minor</span><span className="lbl">Key</span></span>
-                <span className="cell"><span className="num">4A</span><span className="lbl">Camelot</span></span>
-              </div>
-              <figcaption>A finished reading looks like this — BPM, key and Camelot value, plus the half-time and double-time equivalents.</figcaption>
-            </figure>
           </section>
         )}
 
@@ -114,7 +118,7 @@ export default function HomePage({ content, config }: { content: any; config: an
           </section>
         )}
 
-        <div className="wrap">
+        <div className="wrap section" id="pipeline">
           <p className="note start-note">
             Want to know how the number is measured, and when to double-check it? Read <a href="/accuracy/">BPM detection accuracy: how it works and when to double-check</a>.
           </p>

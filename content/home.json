@@ -56,7 +56,7 @@
         },
         {
           "title": "Beat intervals are measured",
-          "body": "The tool looks for repeating pulses in the audio and measures the gaps between them. Those gaps average out to the BPM. Where the guess is ambiguous between a slow and a fast reading, the tap counter lets you settle it by ear."
+          "body": "The tool looks for repeating pulses in the audio and measures the gaps between them. Those gaps average out to the BPM. Where the guess is ambiguous between a slow and a fast reading, the tap counter lets you settle it by ear. It is why this bpm finder needs no account and starts the instant you drop the file in."
         },
         {
           "title": "Chroma content is read for the key",
@@ -121,7 +121,7 @@
     {
       "id": "start",
       "title": "Know the tempo before the track ends",
-      "body": "The tool at the top of this page reads BPM, key and Camelot value from one drop, on your device, free."
+      "body": "The tool at the top of this page reads BPM, key and Camelot value from one drop, on your device, free. For a second opinion, the tap counter beside the bpm finder hands you the same number by ear."
     }
   ],
   "faq": [

@@ -82,6 +82,7 @@ export default function HomePage({ content, config }: { content: any; config: an
                 </ol>
               </div>
               <div className="side-stack">
+                <img src="/images/beat-pulse.png" alt="Abstract visualisation of a beat pulse: amber bars rising over a petrol background" className="beat-art" width={1200} height={750} loading="lazy" />
                 {(how.items ?? []).map((it) => (
                   <div className="point-card" key={it.title}>
                     <h3>{it.title}</h3>

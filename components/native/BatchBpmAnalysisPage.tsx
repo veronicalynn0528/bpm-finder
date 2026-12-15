@@ -20,6 +20,12 @@ export default function BatchBpmAnalysisPage({ content, config }: { content: Rec
     faq?: { question: string; answer: string }[];
   };
   const sections = c.sections ?? [];
+  const anchorAlias: Record<string, string> = {
+    "batch-entry": "what-it-is",
+    "run-a-batch": "how-it-works-here",
+    "csv-export": "export",
+    "accuracy": "privacy",
+  };
 
   return (
     <>
@@ -31,6 +37,7 @@ export default function BatchBpmAnalysisPage({ content, config }: { content: Rec
 
           {sections.map((s) => (
             <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="doc-body">
+              {anchorAlias[s.id] && <span id={anchorAlias[s.id]} aria-hidden="true" />}
               <h2 id={`${s.id}-title`}>{s.title}</h2>
               <p className="section-lede"><Copy text={s.body} /></p>
               {s.items && s.items.length > 0 && (

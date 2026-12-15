@@ -74,7 +74,7 @@
     {
       "id": "accuracy",
       "title": "How accurate batch readings are — and how to double-check one",
-      "body": "Every reading in a batch comes from the same method as a single-track reading: the audio is compared against itself to find the strongest repeating beat interval. That means the strengths and the weak spots carry over too — clean, steady percussion reads reliably, while ambient pads, live recordings and sparse grooves deserve a second listen.\n\nHow the method works, its limits per material, and how to verify a reading before you trust it are covered in full on [our accuracy page](/accuracy/) — the same guidance applies to every track in a batch. New to tempo detection altogether? Start with [how to find the BPM of a song](/how-to-find-the-bpm-of-a-song/), which walks through the three methods one step at a time."
+      "body": "Every reading in a batch comes from the same method as a single-track reading: the audio is compared against itself to find the strongest repeating beat interval. That means the strengths and the weak spots carry over too — clean, steady percussion reads reliably, while ambient pads, live recordings and sparse grooves deserve a second listen. And because nothing is uploaded, your tracks stay yours: the privacy of a batch run is the same as a single file — everything stays in your browser tab.\n\nHow the method works, its limits per material, and how to verify a reading before you trust it are covered in full on [our accuracy page](/accuracy/) — the same guidance applies to every track in a batch. New to tempo detection altogether? Start with [how to find the BPM of a song](/how-to-find-the-bpm-of-a-song/), which walks through the three methods one step at a time."
     }
   ],
   "faq": [

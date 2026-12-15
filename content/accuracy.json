@@ -3,6 +3,7 @@
   "description": "How BPM detection works, where it fails, and how to verify a reading. See our method, accuracy limits, and tap-along checks before trusting a tempo.",
   "h1": "BPM Detection Accuracy: How It Works and When to Double-Check",
   "heroText": "A BPM number is an interpretation, not a measurement stamped into the audio. Here is what our detector does in your browser, which music trips it up, and how to check a reading in seconds before you trust it.",
+  "lastUpdated": "2026-12-14",
   "ctas": [
     {
       "label": "Try the free detection",
@@ -91,7 +92,7 @@
     {
       "id": "expectations",
       "title": "What to expect from browser detection",
-      "body": "On produced music with a clear, steady beat, a local reading is normally the number you would count by ear — what differs from any analyzer of this method family is the pipeline (no upload, no queue), not the mathematics. Most steady-tempo tracks need no more: detect here, confirm with the steps above. Want the full ear-counting method? It is written up step by step in [how to find the BPM of a song](/how-to-find-the-bpm-of-a-song/). Planning a whole playlist at once? See the [batch bpm analysis](/batch-bpm-analysis/) guide."
+      "body": "On produced music with a clear, steady beat, a local reading is normally the number you would count by ear — what differs from any analyzer of this method family is the pipeline (no upload, no queue), not the mathematics. Most steady-tempo tracks need no more: detect here, confirm with the steps above. Want the full ear-counting method? It is written up step by step in [how to find the BPM of a song](/how-to-find-the-bpm-of-a-song/). Planning a whole playlist at once? See the [batch bpm analysis](/batch-bpm-analysis/) guide. Taken together, these limits give bpm detection accuracy a practical meaning here: a number you can check against your own ears in seconds, not a certificate."
     }
   ],
   "faq": [

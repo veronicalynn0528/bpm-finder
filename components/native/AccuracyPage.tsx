@@ -18,6 +18,7 @@ export default function AccuracyPage({ content, config }: { content: Record<stri
     ctas?: { label: string; href: string; primary?: boolean }[];
     sections?: Section[];
     faq?: { question: string; answer: string }[];
+    lastUpdated?: string;
   };
   const sections = c.sections ?? [];
 
@@ -28,6 +29,11 @@ export default function AccuracyPage({ content, config }: { content: Record<stri
         <div className="wrap">
           <h1>{c.h1}</h1>
           <p className="section-lede"><Copy text={c.heroText} /></p>
+          {c.lastUpdated && (
+            <p className="updated">
+              Last updated <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
+            </p>
+          )}
 
           {sections.map((s) => (
             <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="doc-body">

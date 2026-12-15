@@ -78,7 +78,7 @@ nav.main a[aria-current="page"]{color:var(--text)}
 .drawer a{display:block;padding:12px 0;color:var(--text);text-decoration:none;font-weight:500}
 .drawer.open{display:block}
 main{flex:1}
-.hero{padding:20px 0 8px}
+.hero{padding-block:20px 8px}
 .hero h1{font-size:clamp(26px,2.9vw,34px);line-height:1.15;font-weight:700;max-width:none}
 .hero .lede{color:var(--dim);max-width:var(--measure);margin-top:16px}
 /* tool card */
@@ -124,7 +124,7 @@ main{flex:1}
 .play .off{display:inline}.play .on{display:none}
 .playing .play .off{display:none}.playing .play .on{display:inline}
 /* below the tool */
-.section{padding:var(--space-section) 0}
+.section{padding-block:var(--space-section)}
 .section h2{font-size:var(--type-title);margin-bottom:16px;max-width:28ch}
 .two{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:start}
 .two p{color:var(--dim);max-width:var(--measure);margin-bottom:14px}
@@ -148,7 +148,7 @@ main{flex:1}
 .faq details{background:var(--surface);border-radius:var(--rs);padding:16px 20px;margin-bottom:12px;max-width:800px}
 .faq summary{font-weight:600;cursor:pointer;color:var(--text);min-height:24px}
 .faq p{color:var(--dim);margin-top:10px}
-.start{background:var(--raised);border-radius:var(--r);padding:36px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.start{background:var(--raised);border-radius:var(--r);padding:28px 0;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 .start h2{font-size:26px;flex:1 1 380px;margin:0}
 .btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:var(--rs);background:var(--accent);color:var(--ink);font-weight:700;border:none;cursor:pointer;text-decoration:none;transition:background .15s ease}
 .btn-primary:hover{background:#F6C465}
@@ -227,9 +227,11 @@ header.site a.skip-link{position:static;width:auto;height:auto;overflow:visible;
 .table-fig thead th{color:var(--text);font-weight:600}
 .table-fig tbody th{color:var(--text);font-weight:500}
 .table-fig figcaption{color:var(--dim);font-size:13px;margin-top:10px}
+.beat-art{width:100%;height:auto;border-radius:var(--r);display:block}
 .start-ctas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:14px}
 .start-ctas > *{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px}
 @media(max-width:640px){.start-ctas{grid-auto-flow:row}}
+@media(max-width:640px){.table-fig tbody th[scope=row]{white-space:nowrap;min-width:118px}}
 .btn-quiet{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:var(--rs);border:1px solid var(--teal);color:var(--text);font-weight:600;text-decoration:none;cursor:pointer}
 .btn-quiet:hover{border-color:var(--accent)}
 .start-note{max-width:var(--measure-note);margin-top:16px}

@@ -95,7 +95,7 @@
     },
     {
       "question": "Is anything I tap uploaded?",
-      "answer": "No. Tap timing is processed entirely in your browser tab — nothing is recorded, stored or uploaded, and the same is true of files analyzed with the site's detection: they are decoded in place and never uploaded."
+      "answer": "No. Tap timing is processed entirely in your browser tab — nothing is recorded, stored or uploaded. Questions about the file-based tools instead — what formats they take and how batch analysis runs — are answered on [the batch BPM analysis page](/batch-bpm-analysis/)."
     }
   ]
 }

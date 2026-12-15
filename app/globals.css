@@ -234,13 +234,13 @@ header.site a.skip-link{position:static;width:auto;height:auto;overflow:visible;
 @media(max-width:640px){.table-fig tbody th[scope=row]{white-space:nowrap;min-width:118px}}
 .btn-quiet{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:var(--rs);border:1px solid var(--teal);color:var(--text);font-weight:600;text-decoration:none;cursor:pointer}
 .btn-quiet:hover{border-color:var(--accent)}
-.start-note{max-width:var(--measure-note);margin-top:16px}
+.start-note{max-width:var(--measure-note);margin-top:0}
 /* legal / doc pages */
 .doc{padding:56px 0}
 .doc h1{font-size:clamp(30px,4vw,42px);max-width:22ch}
 .doc .lede{color:var(--dim);max-width:var(--measure);margin-top:12px}
 .doc .updated{color:var(--dim);font-size:14px;margin-top:10px}
-.doc-body{display:grid;grid-template-columns:1fr;gap:8px;max-width:var(--measure);margin-top:36px}
+.doc-body{display:grid;grid-template-columns:1fr;gap:8px;max-width:var(--measure);margin-top:var(--space-section)}
 .doc-body section{padding-top:24px}
 .doc-body h2{font-size:22px;margin-bottom:10px;max-width:32ch}
 .doc-body p{color:var(--dim);margin-bottom:12px}

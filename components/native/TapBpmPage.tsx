@@ -67,7 +67,7 @@ export default function TapBpmPage({ content, config }: { content: Record<string
           ))}
 
           <section id="faq" aria-labelledby="faq-title" className="doc-body faq">
-            <h2 id="faq-title">Tap BPM FAQ</h2>
+            <h2 id="faq-title">Tap BPM questions, answered</h2>
             <div>
               {(c.faq ?? []).map((q) => (
                 <details key={q.question}>

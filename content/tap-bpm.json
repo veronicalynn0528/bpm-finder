@@ -23,7 +23,7 @@
     {
       "id": "why-tapping",
       "title": "Why tapping beats eyeballing the beat",
-      "body": "You could watch a waveform and guess the spacing — that's essentially what an automatic detector does. Your ear is better at this job than your eye.",
+      "body": "You could watch a waveform and guess the spacing — that's essentially what an automatic detector does. Your ear is better at this job than your eye. A tap BPM counter turns that instinct into a number.",
       "items": [
         {
           "title": "Your ear locks on",
@@ -43,7 +43,7 @@
     {
       "id": "when-to-tap",
       "title": "Where tapping is the right tool",
-      "body": "Tapping isn't the fallback — for some material it's the only method that works, because there's no file to analyze or nothing in the audio for an algorithm to grip.",
+      "body": "Tapping isn't the fallback — for some material it's the only method that works, because there's no file to analyze or nothing in the audio for an algorithm to grip. A tap BPM tool is not a shortcut here — it's the whole method.",
       "items": [
         {
           "title": "Live sets",
@@ -77,7 +77,7 @@
     {
       "id": "start-tapping",
       "title": "Start tapping now",
-      "body": "The pad at the top of this page is live and waiting. Play your song, tap the beat, and you'll have a BPM in a few taps — no upload, no account, no waiting."
+      "body": "The pad at the top of this page is live and waiting. Play your song, tap the beat, and you'll have a BPM in a few taps — no upload, no account, no waiting. That's the whole tap BPM workflow: a pad and a steady finger."
     }
   ],
   "faq": [

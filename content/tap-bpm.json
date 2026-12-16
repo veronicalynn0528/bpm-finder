@@ -82,20 +82,13 @@
   ],
   "faq": [
     {
-      "question": "How many taps do I need for a stable reading?",
-      "answer": "Keep tapping until the number stops moving — for most songs that takes somewhere around eight to sixteen taps. The reading is averaged, so more taps mean more single mistimed hits absorbed and a steadier figure."
+      "question": "When is tapping better than automatic detection?",
+      "answer": "Whenever there is no file for an algorithm to grip — a live set that speeds up and lays back, a vinyl cut with no metadata, a sparse drum intro or solo passage. Automatic detection needs a recording to analyze; a tap BPM reading works on anything you can hear right now. When a file does exist, both have a job: detect first, then tap to confirm."
     },
     {
-      "question": "What if my taps drift or I lose the beat?",
-      "answer": "Reset the counter and start again over a stretch of the song with a clear, steady pulse — a chorus usually beats an intro. Tapping a section where the groove is unambiguous gives the average far less to correct."
-    },
-    {
-      "question": "Does tapping work on mobile?",
-      "answer": "Yes. The pad responds to touch, so you can tap the tempo from a phone or tablet with the same live, averaged reading as on desktop."
-    },
-    {
-      "question": "Is anything I tap uploaded?",
-      "answer": "No. Tap timing is processed entirely in your browser tab — nothing is recorded, stored or uploaded. Questions about the file-based tools instead — what formats they take and how batch analysis runs — are answered on [the batch BPM analysis page](/batch-bpm-analysis/)."
+      "question": "My tap reading wobbles and I can't tell half time from double time — which do I pick?",
+      "answer": "Reset the counter and tap again over a stretch with a clear, steady pulse — a chorus usually beats an intro — until the number settles (about eight to sixteen taps). If you and the tool land a factor of two apart, neither reading is wrong: keep the half time count that matches how you'll use it, your DJ software's phrasing or your DAW's grid, and note the double time value beside it."
     }
-  ]
+  ],
+  "faqNote": "Need the BPM of a whole song file, not a tempo you tap? The homepage BPM Finder reads the entire track in your browser — file never uploaded."
 }

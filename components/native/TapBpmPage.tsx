@@ -17,6 +17,7 @@ export default function TapBpmPage({ content, config }: { content: Record<string
     ctas?: { label: string; href: string; primary?: boolean }[];
     sections?: Section[];
     faq?: { question: string; answer: string }[];
+    faqNote?: string;
   };
   const sections = c.sections ?? [];
 
@@ -76,6 +77,7 @@ export default function TapBpmPage({ content, config }: { content: Record<string
                 </details>
               ))}
             </div>
+            {c.faqNote && <p className="note"><Copy text={c.faqNote} /></p>}
           </section>
         </div>
       </main>

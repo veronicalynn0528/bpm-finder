@@ -118,6 +118,8 @@ main{flex:1}
 .wave{flex:1;min-width:0}
 .note{color:var(--dim);font-size:13px;margin-top:16px}
 .note a{color:var(--teal)}
+/* Inline links inside prose are distinguishable without relying on colour alone. */
+p a:not([class]), li a:not([class]), .note a{text-decoration:underline;text-underline-offset:2px}
 .play{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--rs);border:1px solid var(--teal);background:transparent;color:var(--text);font-weight:600;cursor:pointer;flex:none;transition:border-color .15s ease}
 .play:hover{border-color:var(--accent)}
 .play:active{background:var(--raised)}
@@ -191,6 +193,11 @@ footer .note{margin-top:28px;max-width:90ch}
    dark-on-amber and passes contrast in both schemes. */
 header.site a.skip-link{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;background:var(--accent);color:var(--on-accent,var(--ink));padding:6px 12px;border-radius:var(--rs);font-size:13px;line-height:1.2;flex:none}
 .skip-link:focus,.skip-link:focus-visible{position:fixed;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;padding:10px 16px}
+/* Monthly/annual switch: spacing between the two labels and a visible pressed state. */
+.billing-toggle{display:inline-flex;gap:8px;margin-bottom:24px}
+.toggle-btn{padding:8px 18px;border:1px solid var(--raised);border-radius:999px;background:transparent;color:var(--dim);font:inherit;font-weight:500;cursor:pointer}
+.toggle-btn.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent,var(--ink));font-weight:600}
+.toggle-note{font-size:12px;opacity:.85;margin-left:4px}
 .menu-drawer{display:none}
 @media(max-width:900px){
   .menu-drawer{display:grid;gap:4px;padding:12px 24px 20px;border-bottom:1px solid var(--raised)}

@@ -41,6 +41,7 @@ export default function TapPad() {
 
   return (
     <div className="point-card" role="group" data-tap-tool aria-label="Tap tempo counter">
+      <p className="note tap-tool-copy">Tap counter: tap along as you listen, live averaged BPM, reset anytime — nothing ever leaves your device.</p>
       <div className="tap-pad-row">
         <button
           type="button"

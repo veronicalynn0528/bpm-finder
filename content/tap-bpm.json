@@ -38,12 +38,12 @@
     {
       "id": "half-double",
       "title": "Half time or double time: two readings, one pulse",
-      "body": "Tap a slow-feeling ballad and your counter might read 140 while a friend taps the same song at 70. Neither of you is wrong — you're counting the same pulse at different resolutions. Every tempo has a half time BPM and a double time BPM, and both describe the beat honestly. The one you keep should match how you'll use it: match your DJ software's phrasing, your DAW's grid, or whatever count feels natural when you move to the music. If you want the full story on why this ambiguity exists — in your ear and in every detection algorithm — the [accuracy page on this site](/accuracy/) walks through it in detail."
+      "body": "Tap a slow-feeling ballad and your counter might read 140 while a friend taps the same song at 70. Neither of you is wrong — you're counting the same pulse at different resolutions. Every tempo has a half time BPM and a double time BPM, and both describe the beat honestly. The one you keep should match how you'll use it: match your DJ software's phrasing, your DAW's grid, or whatever count feels natural when you move to the music. A metronome holds a tempo for you; a tap BPM counter does the job in reverse, listening to your finger and telling you the tempo it hears. If you want the full story on why this ambiguity exists — in your ear and in every detection algorithm — the [accuracy page on this site](/accuracy/) walks through it in detail."
     },
     {
       "id": "when-to-tap",
       "title": "Where tapping is the right tool",
-      "body": "Tapping isn't the fallback — for some material it's the only method that works, because there's no file to analyze or nothing in the audio for an algorithm to grip. A tap BPM tool is not a shortcut here — it's the whole method.",
+      "body": "Tapping isn't the fallback — for some material it's the only method that works, because there's no file to analyze or nothing in the audio for an algorithm to grip. A tap BPM tool is not a shortcut here — it's the whole method. One thing to know as you use it: the counter reports the speed of your finger, not your intent, so if you tap every other beat out of habit it will read the double-time value and leave the interpretation to you.",
       "items": [
         {
           "title": "Live sets",

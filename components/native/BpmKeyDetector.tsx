@@ -65,15 +65,26 @@ function detectBpm(flux: number[], hopSeconds: number): number {
     }
   }
   if (!bestLag) return 120;
-  // refine with a parabolic interpolation around the peak lag
-  const idx = bestLag - minLag;
+  // Parabolic interpolation of the ACF peak: the integer-lag ACF is
+  // quantised (at 48 kHz / hop 512 a 120 BPM period sits between lags),
+  // so fit a parabola through the peak and its neighbours for the
+  // fractional lag instead of picking the coarse bin.
   let lag = bestLag;
-  if (idx > 0 && idx < scores.length - 1) {
-    const y0 = scores[idx - 1].score;
-    const y1 = scores[idx].score;
-    const y2 = scores[idx + 1].score;
-    const denom = y0 - 2 * y1 + y2;
-    if (denom < 0) lag = bestLag + (0.5 * (y0 - y2)) / denom;
+  if (bestLag > minLag && bestLag < maxLag) {
+    const acf = (l: number): number => {
+      let s = 0;
+      for (let i = l; i < n; i++) s += centered[i] * centered[i - l];
+      // unbiased divisor: the raw sum grows with overlap, biasing short lags
+      return s / (n - l);
+    };
+    const sm = acf(bestLag - 1);
+    const s0 = acf(bestLag);
+    const sp = acf(bestLag + 1);
+    const den = sm - 2 * s0 + sp;
+    if (den !== 0) {
+      const delta = (0.5 * (sm - sp)) / den;
+      if (Math.abs(delta) <= 1) lag = bestLag + delta;
+    }
   }
   const bpm = 60 / (lag * hopSeconds);
   return foldTempo(bpm);

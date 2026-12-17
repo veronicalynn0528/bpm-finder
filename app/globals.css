@@ -98,6 +98,7 @@ main{flex:1}
 .tap .btn-tap:active{background:var(--raised)}
 .tap .count{color:var(--dim);font-size:14px}
 .tap .count b{color:var(--text);font-variant-numeric:tabular-nums}
+.capability-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 /* readouts */
 .readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
 .readout{background:var(--background);border-radius:var(--rs);padding:18px 20px;min-height:116px;display:flex;flex-direction:column;gap:4px}

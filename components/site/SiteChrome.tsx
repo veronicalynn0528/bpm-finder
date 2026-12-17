@@ -43,9 +43,6 @@ export function SiteHeader({
           BPM Finder
         </Link>
         <nav className="main" aria-label="Main">
-          <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>
-            BPM Finder
-          </Link>
           {nav.map((l) => (
             <Link
               key={l.href}

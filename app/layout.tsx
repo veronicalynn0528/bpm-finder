@@ -5,8 +5,7 @@
 // the site's recipe sheet.
 import "./globals.css";
 
-import { SiteEvents } from "@/components/SiteEvents";
-import { FunnelEvents } from "@/components/FunnelEvents";
+import { DeferredEvents } from "@/components/DeferredEvents";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -17,8 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       {children}
-      <SiteEvents />
-      <FunnelEvents />
+      <DeferredEvents />
     </>
   );
 }

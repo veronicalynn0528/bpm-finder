@@ -14,6 +14,7 @@ export default function BatchBpmAnalysisPage({ content, config }: { content: Rec
   const c = content as {
     h1: string;
     heroText: string;
+    lastUpdated?: string;
     tryText?: string;
     ctas?: { label: string; href: string; primary?: boolean }[];
     sections?: Section[];
@@ -34,6 +35,11 @@ export default function BatchBpmAnalysisPage({ content, config }: { content: Rec
         <div className="wrap">
           <h1>{c.h1}</h1>
           <p className="section-lede"><Copy text={c.heroText} /></p>
+          {c.lastUpdated && (
+            <p className="updated">
+              Last updated <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
+            </p>
+          )}
 
           {sections.map((s) => (
             <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="doc-body">

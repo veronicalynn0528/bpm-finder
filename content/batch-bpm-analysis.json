@@ -2,6 +2,7 @@
   "title": "Batch BPM Analysis: Find the BPM of Many Songs at Once",
   "description": "Analyze the BPM of many tracks in one pass with batch analysis. How it works, accuracy by format, and how to export results for playlists and DJ sets.",
   "h1": "Batch BPM Analysis: Find the BPM of Many Songs at Once",
+  "lastUpdated": "2026-12-14",
   "heroText": "Batch BPM analysis runs the same detection across a whole playlist in one pass — paste a list or load several files, get a BPM for each track, and export the results. No checking songs one by one, and nothing leaves your browser.",
   "ctas": [
     {

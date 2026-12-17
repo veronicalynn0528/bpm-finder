@@ -2,6 +2,7 @@
   "title": "Batch BPM Analysis: Find the BPM of Many Songs at Once",
   "description": "Analyze the BPM of many tracks in one pass with batch analysis. How it works, accuracy by format, and how to export results for playlists and DJ sets.",
   "h1": "Batch BPM Analysis: Find the BPM of Many Songs at Once",
+  "lastUpdated": "2026-12-17",
   "heroText": "Batch BPM analysis runs the same detection across a whole playlist in one pass — paste a list or load several files, get a BPM for each track, and export the results. No checking songs one by one, and nothing leaves your browser.",
   "ctas": [
     {
@@ -10,7 +11,7 @@
       "primary": true
     }
   ],
-  "tryText": "Batch detection on this site: the same engine as the homepage, reading many tracks in one run, a number for each one, and CSV export of the results (in Pro).",
+  "tryText": "Batch detection on this site: the same engine as the homepage, reading many tracks in one run, a number for each one, sortable rows you can copy, and CSV export of the results — free, and nothing leaves your browser.",
   "sections": [
     {
       "id": "batch-entry",
@@ -75,6 +76,46 @@
       "id": "accuracy",
       "title": "How accurate batch readings are — and how to double-check one",
       "body": "Every reading in a batch comes from the same method as a single-track reading: the audio is compared against itself to find the strongest repeating beat interval. That means the strengths and the weak spots carry over too — clean, steady percussion reads reliably, while ambient pads, live recordings and sparse grooves deserve a second listen. And because nothing is uploaded, your tracks stay yours: the privacy of a batch run is the same as a single file — everything stays in your browser tab.\n\nHow the method works, its limits per material, and how to verify a reading before you trust it are covered in full on [our accuracy page](/accuracy/) — the same guidance applies to every track in a batch. New to tempo detection altogether? Start with [how to find the BPM of a song](/how-to-find-the-bpm-of-a-song/), which walks through the three methods one step at a time."
+    },
+    {
+      "id": "read-a-row",
+      "title": "Reading each row of the batch table",
+      "body": "Once the run finishes, every track is one row, and the row tells you everything the engine found. From left to right:\n\n- **Track** — the file name, or the line as you pasted it, so a row always maps back to its song.\n- **BPM** — the detected tempo, the number the engine is most confident in.\n- **Half / Double** — the same pulse read at half and at double speed. A row reading 70 and 140 is not a contradiction: it is one groove stated two ways, and you pick the number you would count by ear.\n- **Confidence** — how strongly the beat repeated in the audio. High values mean the engine heard a clean, steady pulse; low values mean the material was ambiguous and the row deserves a listen before you trust it.\n\nThe table starts in queue order — the same order your list or files arrived in — so while the run is filling in, a row's position still tells you where it sits in the batch."
+    },
+    {
+      "id": "sort-suspect",
+      "title": "Using sorting to find suspect readings",
+      "body": "Sorting turns the finished table into a quick quality check. Sort by BPM and a healthy library clusters where music actually lives — roughly 70 to 180 BPM — so any row far outside that range, or a run of identical numbers from material that clearly varies, stands out immediately. Sort by confidence and the opposite happens: the rows the engine was least sure about rise to the top, exactly the ones worth checking first. An illustrative sorted excerpt, with the flags a quick scan raises:",
+      "table": "sort-check"
+    },
+    {
+      "id": "verify-suspect",
+      "title": "How to double-check a suspect row: hand it to the tap counter",
+      "body": "A flagged row is a question, not a verdict — and the fastest way to answer it takes about twenty seconds. Open the suspect track in the [single-file detector](/) and tap along with the beat: the tap counter reads your taps and shows its own BPM, so your ear settles what the engine only guessed. If the tap and the reading agree, the row was fine. If they differ by a factor of two, you were hearing the half-time groove — take the reading that matches how you count. The full ear-counting method, including where taps help most, is written up in [our tap BPM guide](/tap-bpm/). Fix the number you keep, re-sort, and the batch is ready to use."
+    },
+    {
+      "id": "failed-files",
+      "title": "What to do about files that cannot be read or fail",
+      "body": "A batch only moves as fast as its slowest row, so failures are handled per row: a file the browser cannot decode shows a failed state in its own row and the run carries on with the rest of the queue — one bad file never stops a batch. The usual causes are a container the browser has no decoder for, a DRM-protected purchase, or a truncated download, and [which audio containers browsers can decode](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Containers) is worth a glance before re-adding. The fix is almost always the same: re-export the track as WAV or MP3, or re-download it, then run it as its own small batch. Because analysis is entirely local, a damaged file cannot be rescued on a server somewhere — the file itself has to be readable on your machine. The formats the detector accepts are the same as the [homepage tool's](/)."
+    },
+    {
+      "id": "batch-faq-more",
+      "title": "More batch questions, answered",
+      "body": "The questions that come up once a batch is running:",
+      "items": [
+        {
+          "title": "Does the order of my list matter?",
+          "body": "Only for when you see each result. The engine works the queue in order and writes each BPM into that track's own row, so sorting or copying the table afterwards never mismatches a number with a song."
+        },
+        {
+          "title": "Can I copy the table without exporting CSV?",
+          "body": "Yes. Select the rows and copy, and they paste into any spreadsheet or note with the columns intact — handy for a quick share before a formal CSV export."
+        },
+        {
+          "title": "How long can a batch be?",
+          "body": "Files are decoded and analyzed one at a time, so a long list works like a sequence of single runs rather than one huge job — the memory your browser needs stays flat no matter how many tracks the queue holds."
+        }
+      ]
     }
   ],
   "faq": [

@@ -15,7 +15,7 @@
     {
       "id": "tool",
       "title": "BPM Finder",
-      "body": "The tool is on this page. Drop an audio file into the window above and it decodes the file on your device, analyses the beat intervals and the harmonic content, and shows the result. This BPM finder stays free for every visitor because the whole job runs in your browser — there is no server bill per reading to pass on.",
+      "body": "The tool is on this page. Drop an audio file into the window above and it decodes the file on your device, analyses the beat intervals and the harmonic content, and shows the result. This BPM finder stays free for every visitor because the whole job runs in your browser — there is no server bill per reading to pass on. Working through a whole playlist at once? The [batch bpm analysis](/batch-bpm-analysis/) guide covers pasting a track list or loading many files in one run, with sortable results you can copy or export as CSV.",
       "items": [
         {
           "title": "What you get",

@@ -34,7 +34,7 @@
     {
       "id": "how-it-works",
       "title": "How the detection works",
-      "body": "Beats per minute, or BPM, is the standard way of stating a piece of music's speed: 60 BPM is one beat every second, 120 BPM is two. Dance, hip-hop and pop are usually stated this way, and DJs rely on the number to [beatmatch](https://en.wikipedia.org/wiki/Tempo) two records so their beats line up. Here is what happens when you drop a file in.",
+      "body": "Beats per minute, or BPM, is the standard way of stating a piece of music's speed: 60 BPM is one beat every second, 120 BPM is two. Dance, hip-hop and pop are usually stated this way, and DJs rely on the number to [beatmatch](https://en.wikipedia.org/wiki/Tempo) two records so their beats line up. Here is what happens when you drop a file in. Working through a whole playlist? The [Batch BPM analysis](/batch-bpm-analysis/) guide shows how to run many files at once and collect every tempo and key in one table.",
       "items": [
         {
           "title": "Tempo markings, in BPM",

@@ -58,7 +58,7 @@ function detectBpm(flux: number[], hopSeconds: number): number {
     // mild preference for the 90–160 BPM range, where most dance/pop sits
     const bpm = 60 / (lag * hopSeconds);
     const weight = bpm >= 90 && bpm <= 160 ? 1.08 : 1.0;
-    scores.push({ lag, score: score * weight });
+    scores.push({ lag, score });
     if (score * weight > bestScore) {
       bestScore = score * weight;
       bestLag = lag;
@@ -66,7 +66,16 @@ function detectBpm(flux: number[], hopSeconds: number): number {
   }
   if (!bestLag) return 120;
   // refine with a parabolic interpolation around the peak lag
-  const bpm = 60 / (bestLag * hopSeconds);
+  const idx = bestLag - minLag;
+  let lag = bestLag;
+  if (idx > 0 && idx < scores.length - 1) {
+    const y0 = scores[idx - 1].score;
+    const y1 = scores[idx].score;
+    const y2 = scores[idx + 1].score;
+    const denom = y0 - 2 * y1 + y2;
+    if (denom < 0) lag = bestLag + (0.5 * (y0 - y2)) / denom;
+  }
+  const bpm = 60 / (lag * hopSeconds);
   return foldTempo(bpm);
 }
 

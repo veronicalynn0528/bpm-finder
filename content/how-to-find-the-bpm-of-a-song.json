@@ -22,7 +22,7 @@
     {
       "id": "method-1-automatic-detection",
       "title": "Method 1: Automatic detection",
-      "body": "The fastest way to find a song's BPM is to let an analyzer listen to it. Drop your audio file into the [BPM Finder on the homepage](/) and the reading appears within seconds — the analysis runs locally in your browser, so nothing is uploaded anywhere and there is no queue to wait in.\n\nThis is the method to reach for whenever you have the file on hand. It gives you a number you can immediately cross-check by ear, and on music with a steady, produced beat the reading is usually exactly what you'd count yourself.",
+      "body": "The fastest way to find a song's BPM is to let an analyzer listen to it. Drop your audio file into the [BPM Finder on the homepage](/) and the reading appears within seconds — the analysis runs locally in your browser, so nothing is uploaded anywhere and there is no queue to wait in.\n\nWhen the file is already on your device, automatic detection is the quickest answer to how to find the BPM of a song — no tapping, no counting, just a number in seconds. This is the method to reach for whenever you have the file on hand. It gives you a number you can immediately cross-check by ear, and on music with a steady, produced beat the reading is usually exactly what you'd count yourself.",
       "items": [
         {
           "title": "Best for",

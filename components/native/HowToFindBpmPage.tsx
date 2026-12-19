@@ -60,11 +60,11 @@ export default function HowToFindBpmPage({ content, config }: { content: Record<
             </section>
           ))}
 
-          <section id="try" aria-labelledby="try-title" className="doc-body">
+          <section id="verify-reading" aria-labelledby="verify-reading-title" className="doc-body">
             <div className="start">
-              <h2 id="try-title">Hear it for yourself</h2>
+              <h2 id="verify-reading-title">Check a reading by ear on the accuracy page</h2>
               <p className="note start-note">
-                <Copy text="To check a reading by ear, use the verification tool on the [accuracy page](/accuracy/#verify) — it walks the same check this page describes." />
+                <Copy text="Don't take the number on trust: open the [verification tool](/accuracy/#verify) on the accuracy page and tap along with the track — if your taps agree with the reading, the detected BPM holds; if they drift, try the doubling/halving checks above." />
               </p>
               <div className="start-ctas">
                 {(c.ctas ?? []).map((cta) => (

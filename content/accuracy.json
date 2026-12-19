@@ -38,12 +38,12 @@
     {
       "id": "how-it-works",
       "title": "How this tool measures BPM",
-      "body": "The whole analysis runs locally in your browser — the file is decoded in place, never uploaded. The algorithm detects beat intervals and applies autocorrelation — comparing the audio's rhythmic pattern against itself to find the interval that repeats most strongly — and converts it to BPM. Its limits are autocorrelation's: very steady on material with a consistent pulse (most produced music), and it can lock onto a multiple of the true tempo when the rhythm is ambiguous — the check below covers that."
+      "body": "The whole analysis runs locally in your browser — the file is decoded in place, never uploaded. The algorithm detects beat intervals and applies autocorrelation — comparing the audio's rhythmic pattern against itself to find the interval that repeats most strongly, [as autocorrelation is used in signal analysis](https://en.wikipedia.org/wiki/Autocorrelation) — and converts it to BPM. Its limits are autocorrelation's: very steady on material with a consistent pulse (most produced music), and it can lock onto a multiple of the true tempo when the rhythm is ambiguous — the check below covers that."
     },
     {
       "id": "half-double",
       "title": "Half time and double time: why a reading can be off by exactly a factor of two",
-      "body": "Autocorrelation knows what repeats, not what a beat is: a pattern that repeats every beat also repeats, just as strongly, every two and every four beats. When a longer lag scores marginally higher, the detector reports the same pulse at half or double — the largest source of disagreement between a reading and your ears.",
+      "body": "Autocorrelation knows what repeats, not what a beat is: a pattern that repeats every beat also repeats, just as strongly, every two and every four beats. When a longer lag scores marginally higher, the detector reports the same pulse at half or double — the “tempo octave” problem long known in [automatic tempo estimation](https://en.wikipedia.org/wiki/Tempo) and the largest source of disagreement between a reading and your ears.",
       "items": [
         {
           "title": "70 or 140 — the same pulse",

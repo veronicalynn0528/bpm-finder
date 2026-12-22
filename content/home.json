@@ -114,6 +114,11 @@
       }
     },
     {
+      "id": "song-bpm-finder",
+      "title": "Song BPM finder for your music library",
+      "body": "Drop any song file in and BPM Finder reads its tempo — MP3, WAV, M4A and FLAC all work. It is a song BPM finder in the plainest sense: one file, one drop, and the track's BPM, key and Camelot value appear without the song ever leaving your device. New to it? The [how to find the BPM of a song](/how-to-find-the-bpm-of-a-song/) guide walks through the whole thing step by step, and if you want whole playlists read at once, the [batch BPM analysis](/batch-bpm-analysis/) guide shows how to run many files in one pass."
+    },
+    {
       "id": "faq",
       "title": "BPM Finder questions",
       "body": "Questions people ask before their first detection."

@@ -14,7 +14,7 @@
   "sections": [
     {
       "id": "batch-entry",
-      "title": "Getting a batch in with a BPM finder: paste a list or load multiple files",
+      "title": "Getting a batch in: a BPM finder with batch analysis takes a pasted list or multiple files",
       "body": "BPM finder batch analysis simply means running the same detection you would give one track over a whole set, without repeating it by hand. A batch starts one of two ways, whichever the tracks are in front of you as:\n\n- **A pasted list** — copy your playlist from your DJ software, a spreadsheet, or a text file, and paste it in. Each line becomes one batch entry.\n- **Multiple files** — select several audio files at once (or drop a folder's worth onto the detector), and each file becomes one batch entry.\n\nEither way you end up with the same thing: a queue of tracks the engine works through in order, with a result slot waiting for each one."
     },
     {

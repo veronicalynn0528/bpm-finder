@@ -2,7 +2,7 @@
   "title": "Batch BPM Analysis: Find the BPM of Many Songs at Once",
   "description": "Analyze the BPM of many tracks in one pass with batch analysis. How it works, accuracy by format, and how to export results for playlists and DJ sets.",
   "h1": "Batch BPM Analysis: Find the BPM of Many Songs at Once",
-  "heroText": "Batch BPM analysis runs the same detection across a whole playlist in one pass — paste a list or load several files, get a BPM for each track, and export the results. No checking songs one by one, and nothing leaves your browser.",
+  "heroText": "A BPM finder with batch analysis runs the same detection across a whole playlist in one pass — paste a list or load several files, get a BPM for each track, and export the results. No checking songs one by one, and nothing leaves your browser.",
   "ctas": [
     {
       "label": "Open the BPM finder",
@@ -14,8 +14,8 @@
   "sections": [
     {
       "id": "batch-entry",
-      "title": "Getting a batch in: paste a list or load multiple files",
-      "body": "A batch starts one of two ways, whichever the tracks are in front of you as:\n\n- **A pasted list** — copy your playlist from your DJ software, a spreadsheet, or a text file, and paste it in. Each line becomes one batch entry.\n- **Multiple files** — select several audio files at once (or drop a folder's worth onto the detector), and each file becomes one batch entry.\n\nEither way you end up with the same thing: a queue of tracks the engine works through in order, with a result slot waiting for each one."
+      "title": "Getting a batch in: a BPM finder with batch analysis takes a pasted list or multiple files",
+      "body": "BPM finder batch analysis simply means running the same detection you would give one track over a whole set, without repeating it by hand. A batch starts one of two ways, whichever the tracks are in front of you as:\n\n- **A pasted list** — copy your playlist from your DJ software, a spreadsheet, or a text file, and paste it in. Each line becomes one batch entry.\n- **Multiple files** — select several audio files at once (or drop a folder's worth onto the detector), and each file becomes one batch entry.\n\nEither way you end up with the same thing: a queue of tracks the engine works through in order, with a result slot waiting for each one."
     },
     {
       "id": "run-a-batch",
@@ -78,6 +78,10 @@
     }
   ],
   "faq": [
+    {
+      "question": "Can a BPM finder analyze many songs at once?",
+      "answer": "Yes — that is exactly what the batch flow on this page does. A BPM finder with batch analysis takes a pasted list of tracks or several files at once, runs the same detection across all of them in one pass, and returns a BPM for each song in the queue."
+    },
     {
       "question": "Do batch readings differ from single-track readings?",
       "answer": "No — batch and single-track use the same detection engine on the same audio, so a track reads the same number either way. The batch only changes how many tracks run before you see the table."
